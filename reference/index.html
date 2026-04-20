@@ -1,0 +1,2104 @@
+<!doctype html>
+<!-- rev:1776670696851 -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Speak on the Way — שיחה בשפה זרה בזמן ארוחה</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<script>
+// ===== Tweaks: persisted config =====
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "variant": "diner",
+  "tone": "fun",
+  "lang": "he"
+}/*EDITMODE-END*/;
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Heebo', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ============ VARIANT A: DINER TICKET ============ */
+  body[data-variant="diner"] {
+    --bg: #F5EFE2;
+    --bg-2: #EDE4CF;
+    --paper: #FFFBF0;
+    --fg: #141210;
+    --fg-2: #3B3530;
+    --accent: #D6341E;       /* diner red */
+    --accent-ink: #FFFBF0;
+    --accent-2: #1F4A2E;     /* forest green stamp */
+    --accent-3: #E8A93A;     /* mustard */
+    --rule: #141210;
+    --shadow: 0 2px 0 #141210;
+    --display-font: 'Archivo Black', 'Heebo', sans-serif;
+    --display-font-he: 'Heebo', sans-serif;
+    --display-weight-he: 900;
+    --body-font: 'Heebo', system-ui, sans-serif;
+    --mono-font: 'DM Mono', monospace;
+    --radius: 2px;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.05  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  }
+
+  /* ============ VARIANT B: PASSPORT ============ */
+  body[data-variant="passport"] {
+    --bg: #EFE8DA;
+    --bg-2: #E4DAC4;
+    --paper: #F7F1E1;
+    --fg: #1A2238;
+    --fg-2: #4A4E66;
+    --accent: #1A2238;
+    --accent-ink: #F7F1E1;
+    --accent-2: #8C2D19;
+    --accent-3: #B88A3E;
+    --rule: #1A2238;
+    --shadow: none;
+    --display-font: 'Instrument Serif', 'Frank Ruhl Libre', serif;
+    --display-font-he: 'Frank Ruhl Libre', serif;
+    --display-weight-he: 900;
+    --body-font: 'Heebo', system-ui, sans-serif;
+    --mono-font: 'DM Mono', monospace;
+    --radius: 4px;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.13  0 0 0 0 0.22  0 0 0 0.28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+  }
+
+  /* ============ VARIANT C: LATE NIGHT CAFE ============ */
+  body[data-variant="latenight"] {
+    --bg: #14110E;
+    --bg-2: #1E1A15;
+    --paper: #201C16;
+    --fg: #F3E9D3;
+    --fg-2: #BFB39A;
+    --accent: #FF6B3D;       /* warm neon */
+    --accent-ink: #14110E;
+    --accent-2: #66E0C6;     /* mint */
+    --accent-3: #F3D06B;     /* amber */
+    --rule: #F3E9D3;
+    --shadow: 0 0 0 1px rgba(243,233,211,0.15);
+    --display-font: 'Space Grotesk', 'Heebo', sans-serif;
+    --display-font-he: 'Heebo', sans-serif;
+    --display-weight-he: 800;
+    --body-font: 'Heebo', system-ui, sans-serif;
+    --mono-font: 'DM Mono', monospace;
+    --radius: 14px;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.91  0 0 0 0 0.82  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  }
+
+  /* Grain overlay on everything */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.7;
+    mix-blend-mode: multiply;
+    z-index: 1000;
+  }
+  body[data-variant="latenight"]::before { mix-blend-mode: screen; opacity: 0.4; }
+
+  /* ============ Layout primitives ============ */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+  .wrap-narrow { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+
+  /* RTL-aware type */
+  :lang(he) { font-family: var(--body-font); }
+  :lang(en) { font-family: var(--body-font); }
+  .display {
+    font-family: var(--display-font-he);
+    font-weight: var(--display-weight-he);
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  [dir="ltr"] .display, :lang(en) .display {
+    font-family: var(--display-font);
+    font-weight: 900;
+  }
+  .mono { font-family: var(--mono-font); letter-spacing: 0; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+  body[data-variant="latenight"] .nav { border-bottom-color: rgba(243,233,211,0.18); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    max-width: 1240px; margin: 0 auto;
+    gap: 18px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-ink);
+    border-radius: var(--radius);
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 16px;
+    transform: rotate(-4deg);
+  }
+  body[data-variant="passport"] .brand-mark { border-radius: 50%; transform: none; border: 2px solid var(--accent); background: transparent; color: var(--accent); }
+  body[data-variant="latenight"] .brand-mark { border-radius: 10px; transform: none; box-shadow: 0 0 20px rgba(255,107,61,0.5); }
+
+  .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+  .nav-links a { opacity: 0.8; }
+  .nav-links a.nav-pricing {
+    opacity: 1;
+    color: var(--accent);
+    font-weight: 700;
+    position: relative;
+  }
+  .nav-links a.nav-pricing::before {
+    content: "•";
+    margin-inline-end: 4px;
+    font-size: 18px;
+    line-height: 1;
+    vertical-align: middle;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .lang-toggle {
+    display: inline-flex; align-items: center;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    padding: 6px 10px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  body[data-variant="latenight"] .lang-toggle { border-color: rgba(243,233,211,0.3); }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 120ms ease;
+  }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 0 4px 0 var(--rule); }
+  body[data-variant="diner"] .btn:hover { box-shadow: 0 4px 0 var(--rule); }
+  body[data-variant="passport"] .btn { box-shadow: none; }
+  body[data-variant="passport"] .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(26,34,56,0.25); }
+  body[data-variant="latenight"] .btn { box-shadow: 0 0 0 1px var(--accent), 0 0 24px rgba(255,107,61,0.35); }
+  body[data-variant="latenight"] .btn:hover { box-shadow: 0 0 0 1px var(--accent), 0 0 40px rgba(255,107,61,0.6); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--rule);
+    box-shadow: none;
+  }
+  body[data-variant="latenight"] .btn-ghost { border-color: rgba(243,233,211,0.3); }
+
+  .btn .arrow { font-family: var(--mono-font); font-weight: 400; font-size: 18px; line-height: 1; }
+  [dir="rtl"] .btn .arrow { transform: scaleX(-1); }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 70px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono-font);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  body[data-variant="latenight"] .kicker { border-color: rgba(243,233,211,0.3); color: var(--accent-3); }
+  .kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .h1 {
+    font-size: clamp(44px, 6.4vw, 88px);
+    line-height: 0.95;
+  }
+  .h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-family: 'Instrument Serif', var(--display-font-he);
+    font-weight: 400;
+    padding: 0 0.05em;
+  }
+  body[data-variant="diner"] .h1 em { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  body[data-variant="passport"] .h1 em { font-family: 'Instrument Serif', serif; font-style: italic; }
+
+  .lang-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin: 18px 0 22px;
+    padding: 10px 12px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
+  }
+  .lang-strip-label {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-inline-end: 6px;
+  }
+  .lang-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  body[data-variant="diner"] .lang-chip { background: #FFF9EF; }
+  body[data-variant="latenight"] .lang-chip { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+  @media (max-width: 720px) {
+    .lang-strip { padding: 8px 10px; gap: 5px; }
+    .lang-chip { font-size: 12px; padding: 3px 8px; }
+  }
+
+  .lede {
+    font-size: clamp(16px, 1.5vw, 19px);
+    line-height: 1.55;
+    margin-top: 26px;
+    max-width: 52ch;
+    color: var(--fg-2);
+  }
+
+  .hero-ctas { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-meta {
+    margin-top: 36px;
+    display: flex; gap: 28px; flex-wrap: wrap;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+  }
+  .hero-meta strong { font-family: var(--display-font-he); font-weight: 800; font-size: 22px; color: var(--fg); display: block; letter-spacing: -0.02em; }
+
+  /* Hero visual: a layered "table scene" */
+  .scene {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 26px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  body[data-variant="latenight"] .scene { background: var(--bg-2); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+  body[data-variant="passport"] .scene { border-radius: 6px; box-shadow: 0 20px 40px rgba(26,34,56,0.15); }
+
+  .scene-receipt {
+    position: absolute;
+    top: 18px; left: 18px; right: 18px;
+    background: #fff;
+    color: #141210;
+    padding: 18px 20px 40px;
+    font-family: var(--mono-font);
+    font-size: 12px;
+    line-height: 1.7;
+    transform: rotate(-2deg);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    border-radius: 2px;
+  }
+  body[data-variant="latenight"] .scene-receipt { transform: rotate(-1.5deg); }
+  .scene-receipt h4 {
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 20px;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+    color: #141210;
+  }
+  .scene-receipt .row { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(0,0,0,0.3); padding: 4px 0; }
+  .scene-receipt .total { border-top: 2px solid #141210; border-bottom: none; margin-top: 8px; padding-top: 8px; font-weight: 700; }
+  .scene-receipt .stamp {
+    position: absolute;
+    bottom: 8px; right: 12px;
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 14px;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 4px 10px;
+    transform: rotate(-12deg);
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .scene-bubble {
+    position: absolute;
+    bottom: 28px; right: 28px;
+    max-width: 72%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 18px 22px;
+    border-radius: 18px 18px 4px 18px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    box-shadow: var(--shadow);
+  }
+  body[data-variant="diner"] .scene-bubble { border-radius: 22px 22px 4px 22px; }
+  body[data-variant="passport"] .scene-bubble { border-radius: 14px 14px 2px 14px; box-shadow: 0 12px 30px rgba(26,34,56,0.25); }
+  body[data-variant="latenight"] .scene-bubble { box-shadow: 0 0 30px rgba(255,107,61,0.35); }
+
+  .scene-bubble-tag {
+    position: absolute;
+    bottom: -14px; right: 22px;
+    font-family: var(--mono-font);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--fg);
+    color: var(--bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .scene-coffee {
+    position: absolute;
+    bottom: 44px; left: 28px;
+    width: 88px; height: 88px;
+    background: var(--fg);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 5px var(--fg);
+    display: grid; place-items: center;
+    color: var(--bg);
+    font-family: var(--mono-font);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transform: rotate(-8deg);
+  }
+  body[data-variant="latenight"] .scene-coffee { background: var(--accent-3); box-shadow: inset 0 0 0 3px var(--bg-2), inset 0 0 0 5px var(--accent-3); color: var(--bg); }
+
+  /* ============ MARQUEE STRIP ============ */
+  .strip {
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    background: var(--accent);
+    color: var(--accent-ink);
+    overflow: hidden;
+    padding: 14px 0;
+  }
+  body[data-variant="passport"] .strip { background: var(--accent); color: var(--accent-ink); }
+  body[data-variant="latenight"] .strip { border-color: rgba(243,233,211,0.2); }
+  .strip-track {
+    display: flex; gap: 40px;
+    white-space: nowrap;
+    animation: scroll 40s linear infinite;
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+  }
+  .strip-track span { display: inline-flex; align-items: center; gap: 40px; }
+  .strip-track .dot { width: 10px; height: 10px; background: currentColor; border-radius: 50%; display: inline-block; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  [dir="rtl"] .strip-track { animation-name: scroll-rtl; }
+  @keyframes scroll-rtl { to { transform: translateX(50%); } }
+
+  /* ============ SECTION HEADERS ============ */
+  .section { padding: 100px 0; position: relative; }
+  .section.alt { background: var(--bg-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  body[data-variant="latenight"] .section.alt { border-color: rgba(243,233,211,0.12); }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px 30px;
+    align-items: end;
+    margin-bottom: 50px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  body[data-variant="latenight"] .section-head { border-color: rgba(243,233,211,0.18); }
+  .section-num {
+    font-family: var(--mono-font);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 10px;
+  }
+  .section-title {
+    font-size: clamp(34px, 4.5vw, 64px);
+    line-height: 0.95;
+    margin: 0;
+  }
+  .section-sub {
+    grid-column: 2;
+    font-size: 16px;
+    color: var(--fg-2);
+    line-height: 1.55;
+    max-width: 58ch;
+  }
+
+  /* ============ 9 STEPS ============ */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+  body[data-variant="latenight"] .steps { background: var(--bg-2); border-color: rgba(243,233,211,0.18); }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    padding: 28px 24px 26px;
+    border-inline-end: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    min-height: 220px;
+    transition: background 200ms ease;
+  }
+  body[data-variant="latenight"] .step { border-color: rgba(243,233,211,0.12); }
+  .step:hover { background: var(--accent); color: var(--accent-ink); }
+  .step:hover .step-num { color: var(--accent-ink); border-color: var(--accent-ink); }
+  .step:hover .step-kicker { color: var(--accent-ink); opacity: 0.85; }
+  .step:nth-child(3n) { border-inline-end: none; }
+  .step:nth-last-child(-n+3) { border-bottom: none; }
+  @media (max-width: 900px) {
+    .step:nth-child(3n) { border-inline-end: 1px solid var(--rule); }
+    .step:nth-child(2n) { border-inline-end: none; }
+    .step:nth-last-child(-n+3) { border-bottom: 1px solid var(--rule); }
+    .step:nth-last-child(-n+2) { border-bottom: none; }
+  }
+  @media (max-width: 600px) {
+    .step { border-inline-end: none !important; border-bottom: 1px solid var(--rule) !important; }
+    .step:last-child { border-bottom: none !important; }
+  }
+  .step-num {
+    display: inline-grid; place-items: center;
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--rule);
+    border-radius: 50%;
+    font-family: var(--mono-font);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  body[data-variant="diner"] .step-num { border-radius: 4px; transform: rotate(-3deg); }
+  .step-kicker {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .step h3 {
+    font-family: var(--display-font-he);
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1.1;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .step p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--fg-2); }
+  .step:hover p { color: var(--accent-ink); opacity: 0.9; }
+  .step-ico {
+    position: absolute; top: 24px; inset-inline-end: 22px;
+    font-family: var(--mono-font); font-size: 11px; opacity: 0.5;
+  }
+
+  /* ============ TWO-COL (restaurant / customer) ============ */
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+  body[data-variant="latenight"] .twocol { border-color: rgba(243,233,211,0.18); }
+  @media (max-width: 800px) { .twocol { grid-template-columns: 1fr; } }
+  .col { padding: 40px 36px; background: var(--paper); }
+  body[data-variant="latenight"] .col { background: var(--bg-2); }
+  .col + .col { border-inline-start: 1px solid var(--rule); }
+  body[data-variant="latenight"] .col + .col { border-color: rgba(243,233,211,0.12); }
+  @media (max-width: 800px) {
+    .col + .col { border-inline-start: none; border-top: 1px solid var(--rule); }
+  }
+  .col-tag {
+    display: inline-block;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    background: var(--fg); color: var(--bg);
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .col.col--accent { background: var(--accent); color: var(--accent-ink); }
+  .col.col--accent .col-tag { background: var(--accent-ink); color: var(--accent); }
+  .col.col--accent .col-sub, .col.col--accent li { color: var(--accent-ink); opacity: 0.92; }
+  .col h3 {
+    font-family: var(--display-font-he);
+    font-weight: 800;
+    font-size: 36px;
+    line-height: 1.02;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+  }
+  .col-sub { font-size: 15px; line-height: 1.5; color: var(--fg-2); margin: 0 0 22px; }
+  .bullets { list-style: none; padding: 0; margin: 0; }
+  .bullets li {
+    position: relative;
+    padding: 14px 0 14px 0;
+    padding-inline-start: 32px;
+    border-top: 1px solid currentColor;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .bullets li:last-child { border-bottom: 1px solid currentColor; }
+  .bullets li::before {
+    content: "→";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 13px;
+    font-family: var(--mono-font);
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .col.col--accent .bullets li::before { color: var(--accent-ink); }
+  [dir="rtl"] .bullets li::before { content: "←"; }
+
+  /* ============ HOSTS (POKEMON CARDS) ============ */
+  .hosts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 1000px) { .hosts-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .hosts-grid { grid-template-columns: 1fr; } }
+
+  .host-card {
+    position: relative;
+    aspect-ratio: 5/7;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--paper);
+    border: 2px solid var(--rule);
+    box-shadow: 0 8px 0 var(--rule);
+    transition: transform 250ms cubic-bezier(.2,.9,.3,1.4), box-shadow 250ms;
+    cursor: pointer;
+    padding: 10px;
+    display: flex; flex-direction: column;
+  }
+  body[data-variant="passport"] .host-card { border-radius: 8px; border-width: 1px; box-shadow: 0 12px 30px rgba(26,34,56,0.15); }
+  body[data-variant="latenight"] .host-card { background: var(--bg-2); border-color: rgba(243,233,211,0.18); box-shadow: 0 0 0 1px rgba(243,233,211,0.08), 0 20px 40px rgba(0,0,0,0.5); }
+
+  .host-card:hover {
+    transform: translate(-2px, -4px) rotate(-1deg);
+    box-shadow: 0 14px 0 var(--rule);
+  }
+  body[data-variant="passport"] .host-card:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 20px 40px rgba(26,34,56,0.25); }
+  body[data-variant="latenight"] .host-card:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--accent), 0 30px 60px rgba(0,0,0,0.7); }
+
+  .host-card-frame {
+    flex: 1;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-3) 100%);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    color: var(--accent-ink);
+  }
+  body[data-variant="passport"] .host-card-frame { background: var(--accent); }
+  body[data-variant="latenight"] .host-card-frame { background: linear-gradient(160deg, var(--accent) 0%, var(--accent-2) 100%); }
+
+  .host-card-portrait {
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 96px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    mix-blend-mode: overlay;
+    opacity: 0.85;
+  }
+  .host-card-portrait::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 50%),
+      repeating-linear-gradient(45deg, transparent 0 6px, rgba(0,0,0,0.05) 6px 7px);
+    mix-blend-mode: overlay;
+  }
+  .host-card-rank {
+    position: absolute; top: 10px; inset-inline-start: 12px;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    background: rgba(0,0,0,0.25);
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .host-card-country {
+    position: absolute; top: 10px; inset-inline-end: 12px;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    background: rgba(0,0,0,0.25);
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .host-card-hp {
+    position: absolute; bottom: 10px; inset-inline-end: 12px;
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    background: rgba(0,0,0,0.3);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .host-card-langs {
+    display: flex; flex-wrap: wrap; gap: 5px;
+    margin: 8px 0 10px;
+  }
+  .hlang {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px;
+    font-size: 11px;
+    background: color-mix(in srgb, var(--fg) 5%, transparent);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .hlang-flag { font-size: 13px; line-height: 1; }
+  .hlang-name { font-weight: 600; }
+  .hlang-level {
+    font-family: var(--mono-font);
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+  body[data-variant="latenight"] .hlang-level { color: var(--bg); }
+
+  .host-card-body { padding: 12px 4px 6px; }
+  .host-card-name {
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+  }
+  .host-card-style {
+    font-family: var(--mono-font);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+    margin: 0 0 10px;
+  }
+  .host-card-moves { display: flex; flex-direction: column; gap: 4px; }
+  .host-card-move {
+    display: flex; justify-content: space-between;
+    font-size: 12px;
+    border-top: 1px dashed var(--rule);
+    padding: 5px 0 0;
+  }
+  body[data-variant="latenight"] .host-card-move { border-color: rgba(243,233,211,0.2); }
+  .host-card-move strong { font-weight: 700; }
+  .host-card-move span { font-family: var(--mono-font); color: var(--accent); font-size: 11px; }
+
+  /* ============ PARTNERS ============ */
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+  }
+  body[data-variant="latenight"] .partners-grid { background: var(--bg-2); border-color: rgba(243,233,211,0.18); }
+  @media (max-width: 1000px) { .partners-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .partners-grid { grid-template-columns: repeat(2, 1fr); } }
+  .partner {
+    aspect-ratio: 1/0.8;
+    display: grid; place-items: center;
+    border-inline-end: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    text-align: center;
+    padding: 16px;
+    line-height: 1;
+    color: var(--fg);
+    transition: all 200ms ease;
+  }
+  body[data-variant="latenight"] .partner { border-color: rgba(243,233,211,0.12); }
+  .partner:hover { background: var(--accent); color: var(--accent-ink); }
+  .partner .tag {
+    display: block;
+    font-family: var(--mono-font);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    opacity: 0.5;
+    margin-top: 6px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  /* ============ VIDEO ============ */
+  .video-frame {
+    aspect-ratio: 16/9;
+    background: var(--fg);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    color: var(--bg);
+  }
+  .video-frame-inner {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(214,52,30,0.25), transparent 60%),
+      radial-gradient(ellipse at 70% 70%, rgba(232,169,58,0.2), transparent 60%),
+      linear-gradient(180deg, #1a1612, #2a201a);
+    display: grid; place-items: center;
+  }
+  body[data-variant="passport"] .video-frame-inner { background: linear-gradient(180deg, #1A2238, #2C3654); }
+  body[data-variant="latenight"] .video-frame-inner { background: linear-gradient(180deg, #0a0806, #1a1410); }
+
+  .play-btn {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: grid; place-items: center;
+    font-size: 34px;
+    box-shadow: 0 14px 0 rgba(0,0,0,0.3);
+    transition: transform 180ms ease;
+  }
+  .play-btn:hover { transform: scale(1.08); }
+  .video-badge {
+    position: absolute; top: 18px; inset-inline-start: 18px;
+    font-family: var(--mono-font);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    background: rgba(255,255,255,0.1);
+    padding: 6px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .video-caption {
+    position: absolute; bottom: 18px; inset-inline-start: 18px;
+    font-family: var(--mono-font);
+    font-size: 12px;
+    opacity: 0.8;
+  }
+  .video-ts {
+    position: absolute; bottom: 18px; inset-inline-end: 18px;
+    font-family: var(--mono-font);
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  /* ============ TESTIMONIALS ============ */
+  .testis { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  @media (max-width: 900px) { .testis { grid-template-columns: 1fr; } }
+  .testi {
+    padding: 28px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    position: relative;
+    box-shadow: var(--shadow);
+  }
+  body[data-variant="latenight"] .testi { background: var(--bg-2); border-color: rgba(243,233,211,0.18); box-shadow: none; }
+  body[data-variant="passport"] .testi { box-shadow: 0 8px 20px rgba(26,34,56,0.1); }
+  .testi-stars { color: var(--accent-3); font-size: 14px; letter-spacing: 0.1em; margin-bottom: 12px; }
+  body[data-variant="diner"] .testi-stars { color: #E8A93A; }
+  .testi-quote { font-size: 17px; line-height: 1.45; margin: 0 0 18px; font-weight: 500; }
+  .testi-author { display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--rule); font-size: 13px; }
+  body[data-variant="latenight"] .testi-author { border-color: rgba(243,233,211,0.2); }
+  .testi-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--display-font); font-weight: 900; font-size: 14px; }
+  .testi-meta { line-height: 1.2; }
+  .testi-meta strong { display: block; font-weight: 700; font-size: 14px; }
+  .testi-meta span { color: var(--fg-2); font-size: 11px; font-family: var(--mono-font); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ============ FAQ ============ */
+  .faq { border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+  body[data-variant="latenight"] .faq { background: var(--bg-2); border-color: rgba(243,233,211,0.18); }
+  .faq-item { border-bottom: 1px solid var(--rule); }
+  body[data-variant="latenight"] .faq-item { border-color: rgba(243,233,211,0.12); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q {
+    width: 100%; text-align: start;
+    padding: 22px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    font-family: var(--display-font-he);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .faq-q:hover { background: var(--bg-2); }
+  body[data-variant="latenight"] .faq-q:hover { background: rgba(243,233,211,0.04); }
+  .faq-icon {
+    font-family: var(--mono-font); font-weight: 400;
+    width: 24px; height: 24px;
+    display: grid; place-items: center;
+    border: 1px solid var(--rule); border-radius: 50%;
+    transition: transform 200ms ease;
+    flex-shrink: 0;
+  }
+  .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 250ms ease, padding 200ms ease;
+    padding: 0 28px;
+  }
+  .faq-item[data-open="true"] .faq-a {
+    max-height: 400px;
+    padding: 0 28px 24px;
+  }
+  .faq-a p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2); max-width: 70ch; }
+
+  /* ============ CONTACT / CTA FORM ============ */
+  .cta-block {
+    background: var(--fg); color: var(--bg);
+    border-radius: var(--radius);
+    padding: 60px 40px;
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px;
+    align-items: start;
+    position: relative;
+    overflow: hidden;
+  }
+  body[data-variant="passport"] .cta-block { background: var(--accent); color: var(--accent-ink); }
+  body[data-variant="latenight"] .cta-block { background: var(--accent); color: var(--accent-ink); }
+  @media (max-width: 800px) { .cta-block { grid-template-columns: 1fr; padding: 40px 28px; } }
+  .cta-block h3 {
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 0.98;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+  .cta-block p { font-size: 16px; line-height: 1.55; opacity: 0.85; margin: 0 0 22px; max-width: 40ch; }
+  .cta-block .label { font-family: var(--mono-font); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; margin-bottom: 16px; display: block; }
+
+  .form { display: grid; gap: 12px; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-family: var(--mono-font); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+  .field input, .field textarea, .field select {
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid currentColor;
+    color: inherit;
+    font: inherit;
+    padding: 8px 2px;
+    font-size: 15px;
+    font-family: var(--body-font);
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-bottom-color: var(--accent-3); }
+  .form .btn { justify-self: start; background: var(--bg); color: var(--fg); margin-top: 8px; box-shadow: none; }
+  body[data-variant="passport"] .form .btn,
+  body[data-variant="latenight"] .form .btn { background: var(--accent-ink); color: var(--accent); }
+  .form .btn:hover { transform: translateY(-2px); }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    padding: 40px 0 30px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  body[data-variant="latenight"] .footer { border-color: rgba(243,233,211,0.12); }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .footer-links { display: flex; gap: 18px; font-family: var(--mono-font); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+
+  /* ============ TWEAKS PANEL ============ */
+  .tweaks-panel {
+    position: fixed;
+    bottom: 24px;
+    inset-inline-end: 24px;
+    z-index: 100;
+    background: var(--paper);
+    border: 1.5px solid var(--rule);
+    border-radius: 12px;
+    padding: 16px 18px;
+    min-width: 260px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: none;
+    font-family: var(--body-font);
+  }
+  body[data-variant="latenight"] .tweaks-panel { background: var(--bg-2); }
+  .tweaks-panel.open { display: block; }
+  .tweaks-title {
+    font-family: var(--display-font-he);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    margin: 0 0 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tweaks-group { margin-bottom: 14px; }
+  .tweaks-group:last-child { margin-bottom: 0; }
+  .tweaks-label { font-family: var(--mono-font); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; margin-bottom: 7px; display: block; }
+  .tweaks-options { display: grid; gap: 6px; grid-template-columns: 1fr 1fr 1fr; }
+  .tweaks-options button {
+    padding: 7px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--fg);
+    transition: all 120ms;
+  }
+  .tweaks-options button[aria-pressed="true"] {
+    background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+  }
+  .tweaks-close {
+    background: none; border: 0; font-size: 18px; cursor: pointer; padding: 0; line-height: 1;
+    color: var(--fg);
+  }
+
+  /* ============ UTIL ============ */
+  .hidden { display: none !important; }
+  [data-lang-he] :lang(en) { display: none; }
+  [data-lang-en] :lang(he) { display: none; }
+  [data-lang-en] { direction: ltr; }
+
+  /* ============================================================
+     MOBILE
+     ============================================================ */
+  @media (max-width: 900px) {
+    .wrap, .wrap-narrow { padding: 0 18px; }
+    .section { padding: 64px 0; }
+
+    /* ---- NAV: turn nav-links into a bottom tab bar; hide on scroll ---- */
+    .nav-inner { padding: 10px 16px; gap: 10px; }
+    .brand { font-size: 16px; }
+    .brand-mark { width: 28px; height: 28px; font-size: 13px; }
+    .nav-links { display: none; }
+    .nav-right .btn {
+      padding: 8px 12px !important;
+      font-size: 12px !important;
+    }
+    .nav-right .btn .arrow { font-size: 15px; }
+    .lang-toggle { padding: 5px 8px; font-size: 10px; }
+
+    /* ---- HERO ---- */
+    .hero { padding: 36px 0 48px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .kicker { font-size: 10px; padding: 5px 10px; margin-bottom: 16px; }
+    .h1 { font-size: clamp(36px, 10vw, 56px) !important; line-height: 1.0; }
+    .lede { font-size: 15px; margin-top: 18px; }
+    .hero-ctas { margin-top: 24px; gap: 8px; }
+    .hero-ctas .btn { padding: 12px 16px; font-size: 14px; flex: 1 1 auto; justify-content: center; }
+    .hero-meta { margin-top: 24px; gap: 16px 20px; font-size: 10px; }
+    .hero-meta strong { font-size: 18px; }
+
+    /* HERO scene: shrink and keep proportions */
+    .scene { aspect-ratio: 5/6; padding: 18px; }
+    .scene-receipt { padding: 14px 16px 32px; font-size: 11px; top: 14px; left: 14px; right: 14px; }
+    .scene-receipt h4 { font-size: 16px; }
+    .scene-receipt .stamp { font-size: 11px; padding: 3px 8px; }
+    .scene-bubble { font-size: 13px; padding: 14px 16px; bottom: 22px; right: 22px; max-width: 78%; }
+    .scene-bubble-tag { font-size: 9px; padding: 3px 8px; }
+    .scene-coffee { width: 62px; height: 62px; bottom: 30px; left: 20px; font-size: 8px; }
+
+    /* ---- MARQUEE ---- */
+    .strip { padding: 10px 0; }
+    .strip-track { font-size: 20px; gap: 28px; }
+    .strip-track span { gap: 28px; }
+
+    /* ---- SECTION HEADERS: stack ---- */
+    .section-head {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+    }
+    .section-num { padding-top: 0; font-size: 11px; }
+    .section-title { font-size: clamp(28px, 8vw, 44px) !important; }
+    .section-sub { grid-column: 1; font-size: 14px; }
+
+    /* ---- STEPS: single column, shorter ---- */
+    .steps { grid-template-columns: 1fr !important; }
+    .step {
+      border-inline-end: none !important;
+      border-bottom: 1px solid var(--rule) !important;
+      min-height: auto;
+      padding: 22px 20px;
+    }
+    body[data-variant="latenight"] .step { border-bottom-color: rgba(243,233,211,0.12) !important; }
+    .step:last-child { border-bottom: none !important; }
+    .step-num { width: 30px; height: 30px; font-size: 12px; margin-bottom: 12px; }
+    .step h3 { font-size: 20px; }
+    .step p { font-size: 14px; }
+    /* turn off hover inversion on touch — hover sticks, looks broken */
+    @media (hover: none) {
+      .step:hover { background: transparent; color: inherit; }
+      .step:hover .step-num { color: inherit; border-color: var(--rule); }
+      .step:hover .step-kicker { color: var(--accent); opacity: 1; }
+      .step:hover p { color: var(--fg-2); opacity: 1; }
+      .partner:hover { background: transparent; color: var(--fg); }
+      .host-card:hover { transform: none; }
+    }
+
+    /* ---- TWOCOL: stack ---- */
+    .twocol { grid-template-columns: 1fr; }
+    .col { padding: 28px 22px; }
+    .col + .col { border-inline-start: none; border-top: 1px solid var(--rule); }
+    body[data-variant="latenight"] .col + .col { border-top-color: rgba(243,233,211,0.12); }
+    .col h3 { font-size: 26px; }
+    .col-sub { font-size: 14px; }
+    .bullets li { font-size: 14px; padding: 12px 0 12px 0; padding-inline-start: 28px; }
+
+    /* ---- HOSTS: 2 cols on phone, always ---- */
+    .hosts-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .host-card { padding: 8px; }
+    .host-card-portrait { font-size: 64px; }
+    .host-card-rank, .host-card-country { font-size: 9px; padding: 2px 6px; top: 8px; }
+    .host-card-hp { font-size: 11px; padding: 3px 7px; bottom: 8px; }
+    .host-card-name { font-size: 17px; }
+    .host-card-body { padding: 10px 2px 4px; }
+    .host-card-style { font-size: 9px; margin-bottom: 8px; }
+    .host-card-move { font-size: 11px; }
+
+    /* ---- PARTNERS: 2 cols ---- */
+    .partners-grid { grid-template-columns: repeat(2, 1fr); }
+    .partner { font-size: 20px; aspect-ratio: 1/0.7; }
+    .partner .tag { font-size: 8px; }
+    .partner:nth-child(2n) { border-inline-end: none; }
+    body[data-variant="latenight"] .partner:nth-child(2n) { border-inline-end: none; }
+
+    /* ---- VIDEO ---- */
+    .play-btn { width: 72px; height: 72px; font-size: 24px; box-shadow: 0 8px 0 rgba(0,0,0,0.3); }
+    .video-badge { font-size: 9px; padding: 4px 8px; top: 12px; }
+    .video-caption, .video-ts { font-size: 10px; bottom: 12px; }
+
+    /* ---- TESTIMONIALS: stack ---- */
+    .testis { grid-template-columns: 1fr; gap: 14px; }
+    .testi { padding: 22px; }
+    .testi-quote { font-size: 15px; }
+
+    /* ---- FAQ ---- */
+    .faq-q { padding: 18px 20px; font-size: 15px; gap: 12px; }
+    .faq-icon { width: 22px; height: 22px; font-size: 13px; }
+    .faq-item[data-open="true"] .faq-a { padding: 0 20px 20px; }
+    .faq-a p { font-size: 14px; }
+
+    /* ---- CONTACT ---- */
+    .cta-block {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 36px 24px;
+    }
+    .cta-block h3 { font-size: clamp(26px, 7vw, 38px); }
+    .cta-block p { font-size: 15px; }
+
+    /* ---- FOOTER ---- */
+    .footer { padding: 28px 0 24px; font-size: 12px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .footer-links { font-size: 10px; gap: 14px; }
+
+    /* ---- TWEAKS PANEL: bottom sheet ---- */
+    .tweaks-panel {
+      bottom: 0;
+      inset-inline-end: 0;
+      inset-inline-start: 0;
+      border-radius: 14px 14px 0 0;
+      padding: 16px 18px 22px;
+      min-width: 0;
+      width: 100%;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.18);
+    }
+    .tweaks-options button { padding: 9px 6px; font-size: 11px; }
+  }
+
+  /* --- tighter phones --- */
+  @media (max-width: 430px) {
+    .wrap, .wrap-narrow { padding: 0 14px; }
+    .h1 { font-size: clamp(32px, 9.5vw, 44px) !important; }
+    .lede { font-size: 14px; }
+    .hero-meta { gap: 14px 18px; }
+    .hero-meta strong { font-size: 16px; }
+    .section-title { font-size: clamp(26px, 8.5vw, 38px) !important; }
+    .host-card-portrait { font-size: 52px; }
+    .host-card-name { font-size: 15px; }
+    .partner { font-size: 17px; }
+    .strip-track { font-size: 17px; gap: 22px; }
+    .strip-track span { gap: 22px; }
+  }
+</style>
+</head>
+<body data-variant="diner" data-tone="fun" data-lang="he">
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark">S</span>
+      <span>
+        <span lang="he">Speak On The Go</span>
+        <span lang="en">Speak On The Go</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#how">
+        <span lang="he">איך זה עובד</span>
+        <span lang="en">How it works</span>
+      </a>
+      <a href="#hosts">
+        <span lang="he">המנחים</span>
+        <span lang="en">Hosts</span>
+      </a>
+      <a href="#restaurants">
+        <span lang="he">למסעדה</span>
+        <span lang="en">For restaurants</span>
+      </a>
+      <a href="#faq">FAQ</a>
+      <a href="pricing.html" class="nav-pricing">
+        <span lang="he">תשלום</span>
+        <span lang="en">Pricing</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <button class="lang-toggle" id="langToggle">
+        <span lang="he">EN</span>
+        <span lang="en">עב</span>
+      </button>
+      <a href="pricing.html" class="btn" style="padding: 10px 16px; font-size: 13px;">
+        <span lang="he">הזמנה ותשלום</span>
+        <span lang="en">Book & Pay</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">
+          <span class="kicker-dot"></span>
+          <span lang="he">שפות חיות בזמן ארוחה · Tel Aviv</span>
+          <span lang="en">Living languages tableside · Tel Aviv</span>
+        </span>
+
+        <h1 class="h1 display" lang="he">
+          שיחה בשפה זרה שמגיעה <em><span class="rotator" data-rotator="he">עם הקפה</span></em>, לא עם שיעורי בית.
+        </h1>
+        <h1 class="h1 display hidden" lang="en">
+          A real conversation <em><span class="rotator" data-rotator="en">served with coffee</span></em>, no homework attached.
+        </h1>
+
+        <div class="lang-strip" aria-label="שפות זמינות">
+          <span class="lang-strip-label" lang="he">שפות זמינות:</span>
+          <span class="lang-strip-label" lang="en">Available in:</span>
+          <span class="lang-chip">🇬🇧 English</span>
+          <span class="lang-chip">🇪🇸 Español</span>
+          <span class="lang-chip">🇫🇷 Français</span>
+          <span class="lang-chip">🇷🇺 Русский</span>
+          <span class="lang-chip">🇲🇦 الدارجة</span>
+          <span class="lang-chip">🇮🇹 Italiano</span>
+          <span class="lang-chip">🇵🇹 Português</span>
+          <span class="lang-chip">🇩🇪 Deutsch</span>
+        </div>
+        <p class="lede" lang="he">
+          אנחנו שולחים מנחה כריזמטי לשולחן שלך. 10–15 דקות של שיחה קלילה,
+          משחקים וצחוקים — בלי “שיעור”, בלי לחץ, בתוך הארוחה שכבר הזמנת.
+        </p>
+        <p class="lede hidden" lang="en">
+          We send a charismatic host to your table. 10–15 minutes of easy
+          conversation, small games and plenty of laughs — no lesson, no pressure,
+          right in the middle of the meal you already ordered.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#contact" class="btn" data-tone-copy>
+            <span lang="he" data-tone-he-fun>בואו ננסה את זה בבית קפה שלי</span>
+            <span lang="he" data-tone-he-serious hidden>הזמינו שיחה לעסק שלי</span>
+            <span lang="he" data-tone-he-bold hidden>תביאו את זה לבית הקפה שלי, מהר</span>
+            <span lang="en" data-tone-en-fun hidden>Let's try this at my cafe</span>
+            <span lang="en" data-tone-en-serious hidden>Book a session at our venue</span>
+            <span lang="en" data-tone-en-bold hidden>Bring this to my cafe. Now.</span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#how" class="btn btn-ghost">
+            <span lang="he">איך זה עובד</span>
+            <span lang="en">See how it works</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div>
+            <strong>10–15 <span style="font-size: 13px; font-weight: 500;">min</span></strong>
+            <span lang="he">שיחה בסיסית</span>
+            <span lang="en">Base session</span>
+          </div>
+          <div>
+            <strong>₪50–60</strong>
+            <span lang="he">תוספת לשולחן</span>
+            <span lang="en">Per-table add-on</span>
+          </div>
+          <div>
+            <strong>12+</strong>
+            <span lang="he">מנחים מכל העולם</span>
+            <span lang="en">Hosts from 12+ countries</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene visual -->
+      <div class="scene" aria-hidden="true">
+        <div class="scene-receipt">
+          <h4>Table 14</h4>
+          <div class="row"><span>Flat white</span><span>16.00</span></div>
+          <div class="row"><span>Shakshuka</span><span>52.00</span></div>
+          <div class="row"><span>OJ, fresh</span><span>22.00</span></div>
+          <div class="row" style="color: var(--accent); font-weight: 700;"><span>+ Chat w/ Emily</span><span>55.00</span></div>
+          <div class="row total"><span>TOTAL</span><span>145.00</span></div>
+          <div class="stamp">SPEAKING ✓</div>
+        </div>
+
+        <div class="scene-coffee">
+          <span lang="he">הקפה<br/>של 8:47</span>
+          <span lang="en">8:47 AM<br/>coffee</span>
+        </div>
+
+        <div class="scene-bubble">
+          <span lang="he">“היי, אני אמילי מקנדה — בודקת מי פה שורד שיחה איתי.”</span>
+          <span lang="en">"Hi, I'm Emily from Canada — let's see who survives a chat with me."</span>
+          <span class="scene-bubble-tag" lang="he">Emily · 00:12</span>
+          <span class="scene-bubble-tag" lang="en">Emily · 00:12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE STRIP ============ -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span lang="he">
+      שיחה · לא שיעור <span class="dot"></span>
+      כיף · לא לחץ <span class="dot"></span>
+      רגע · לא קורס <span class="dot"></span>
+      אמילי מקנדה <span class="dot"></span>
+      חוויה · לא חשבונית <span class="dot"></span>
+      עם הקפה, לא אחריו <span class="dot"></span>
+    </span>
+    <span lang="he" aria-hidden="true">
+      שיחה · לא שיעור <span class="dot"></span>
+      כיף · לא לחץ <span class="dot"></span>
+      רגע · לא קורס <span class="dot"></span>
+      אמילי מקנדה <span class="dot"></span>
+      חוויה · לא חשבונית <span class="dot"></span>
+      עם הקפה, לא אחריו <span class="dot"></span>
+    </span>
+    <span lang="en">
+      Conversation, not class <span class="dot"></span>
+      Fun, not pressure <span class="dot"></span>
+      A moment, not a course <span class="dot"></span>
+      Emily from Canada <span class="dot"></span>
+      Experience, not homework <span class="dot"></span>
+      With the coffee, not after <span class="dot"></span>
+    </span>
+    <span lang="en" aria-hidden="true">
+      Conversation, not class <span class="dot"></span>
+      Fun, not pressure <span class="dot"></span>
+      A moment, not a course <span class="dot"></span>
+      Emily from Canada <span class="dot"></span>
+      Experience, not homework <span class="dot"></span>
+      With the coffee, not after <span class="dot"></span>
+    </span>
+  </div>
+</div>
+
+<!-- ============ HOW IT WORKS (9 STEPS) ============ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <header class="section-head">
+      <div class="section-num">01 / HOW</div>
+      <h2 class="section-title display">
+        <span lang="he">תשע דקות. תשעה שלבים. אפס לחץ.</span>
+        <span lang="en">Nine steps. No pressure. One honest moment at the table.</span>
+      </h2>
+      <p class="section-sub">
+        <span lang="he">מהרגע שהלקוח נכנס לבית הקפה ועד שהוא יוצא עם חיוך — ככה החוויה בנויה.</span>
+        <span lang="en">From the moment the guest sits down to the moment they leave smiling — here's how the whole thing runs.</span>
+      </p>
+    </header>
+
+    <div class="steps">
+      <!-- step 1 -->
+      <article class="step">
+        <span class="step-ico">01/09</span>
+        <div class="step-num">1</div>
+        <div class="step-kicker" lang="he">הגעה</div>
+        <div class="step-kicker hidden" lang="en">Arrival</div>
+        <h3 lang="he">לקוח נכנס, יושב, מזמין.</h3>
+        <h3 lang="en" class="hidden">Guest sits down, orders.</h3>
+        <p lang="he">סטאפ רגיל של כל בית קפה — תפריט, מים, קפה. אין שום אזכור ל־Speak on the Way עדיין.</p>
+        <p lang="en" class="hidden">Standard cafe opening — menu, water, coffee. Speak on the Way hasn't entered the conversation yet.</p>
+      </article>
+
+      <!-- step 2 -->
+      <article class="step">
+        <span class="step-ico">02/09</span>
+        <div class="step-num">2</div>
+        <div class="step-kicker" lang="he">הצגה עדינה</div>
+        <div class="step-kicker hidden" lang="en">A soft mention</div>
+        <h3 lang="he">המלצרית מזכירה את האופציה.</h3>
+        <h3 lang="en" class="hidden">The server mentions the option.</h3>
+        <p lang="he">“אגב, יש לנו גם חוויה קצרה של שיחה בשפה זרה לשולחן, אם בא לכם אני אקרא למישהו.” לא מחיר, לא לחץ, רק אופציה.</p>
+        <p lang="en" class="hidden">"By the way — we also do a short A real conversation experience for the table, want me to send someone over?" No price tag, no pressure, just an option.</p>
+      </article>
+
+      <!-- step 3 -->
+      <article class="step">
+        <span class="step-ico">03/09</span>
+        <div class="step-num">3</div>
+        <div class="step-kicker" lang="he">סקרנות</div>
+        <div class="step-kicker hidden" lang="en">Curiosity</div>
+        <h3 lang="he">“רגע, מה זה בדיוק?”</h3>
+        <h3 lang="en" class="hidden">"Wait — what is it?"</h3>
+        <p lang="he">המלצרית מסבירה ב־3 משפטים: 10–15 דקות, שיחה קלילה, משחקים וצחוקים. משהו שמוסיף לארוחה.</p>
+        <p lang="en" class="hidden">The server explains in three sentences: 10–15 minutes, easy conversation, small games, more fun than a lesson.</p>
+      </article>
+
+      <!-- step 4 -->
+      <article class="step">
+        <span class="step-ico">04/09</span>
+        <div class="step-num">4</div>
+        <div class="step-kicker" lang="he">כניסת המנחה</div>
+        <div class="step-kicker hidden" lang="en">Host enters</div>
+        <h3 lang="he">אמילי מגיעה לשולחן.</h3>
+        <h3 lang="en" class="hidden">Emily walks up to the table.</h3>
+        <p lang="he">“היי, אני אמילי מקנדה — אני בודקת מי פה שורד שיחה איתי.” שבירת קרח מיידית, בלי פורמליות.</p>
+        <p lang="en" class="hidden">"Hi, I'm Emily from Canada — let's see who survives a chat with me." Instant icebreaker, zero formality.</p>
+      </article>
+
+      <!-- step 5 -->
+      <article class="step">
+        <span class="step-ico">05/09</span>
+        <div class="step-num">5</div>
+        <div class="step-kicker" lang="he">החוויה</div>
+        <div class="step-kicker hidden" lang="en">The session</div>
+        <h3 lang="he">10–15 דקות של שיחה שחיה.</h3>
+        <h3 lang="en" class="hidden">10–15 minutes of real conversation.</h3>
+        <p lang="he">שאלות קטנות, משחקי מילים, קצת הומור. בלי טסט, בלי דירוג, בלי “גם אתה, תגיד משפט”.</p>
+        <p lang="en" class="hidden">Small questions, word games, a little humor. No test, no grading, no "now you say a sentence."</p>
+      </article>
+
+      <!-- step 6 -->
+      <article class="step">
+        <span class="step-ico">06/09</span>
+        <div class="step-num">6</div>
+        <div class="step-kicker" lang="he">הרחבה</div>
+        <div class="step-kicker hidden" lang="en">Extend</div>
+        <h3 lang="he">“בא לכם להמשיך ל־30 דקות?”</h3>
+        <h3 lang="en" class="hidden">"Wanna go 30 more?"</h3>
+        <p lang="he">אם החיבור זרם — המנחה מציעה לעבור לחוויה מלאה. אופציונלי לחלוטין. רוב הזמן זה קורה טבעי.</p>
+        <p lang="en" class="hidden">If the chemistry is there, the host offers a full 30-minute session. Fully optional. It usually happens naturally.</p>
+      </article>
+
+      <!-- step 7 -->
+      <article class="step">
+        <span class="step-ico">07/09</span>
+        <div class="step-num">7</div>
+        <div class="step-kicker" lang="he">תשלום</div>
+        <div class="step-kicker hidden" lang="en">Payment</div>
+        <h3 lang="he">נכנס לחשבון. בלי מביך.</h3>
+        <h3 lang="en" class="hidden">On the check. No awkwardness.</h3>
+        <p lang="he">תוספת של ₪50–60 לשולחן נכנסת לחשבון הרגיל של הארוחה. המסעדה לא מחזיקה מזומן מיותר, הלקוח לא מרגיש “נמכרים עליו”.</p>
+        <p lang="en" class="hidden">A ₪50–60 add-on goes on the regular meal check. No cash-handling, no "being sold to" moment.</p>
+      </article>
+
+      <!-- step 8 -->
+      <article class="step">
+        <span class="step-ico">08/09</span>
+        <div class="step-num">8</div>
+        <div class="step-kicker" lang="he">סיום</div>
+        <div class="step-kicker hidden" lang="en">Close</div>
+        <h3 lang="he">“הייתם טובים. רמת ניו יורק, אושר.”</h3>
+        <h3 lang="en" class="hidden">"You were great. Officially New York–level."</h3>
+        <p lang="he">סוף קליל, מחמאה, חיוך. לקוח יוצא מהארוחה עם זיכרון, לא עם שיעור שצריך להשלים.</p>
+        <p lang="en" class="hidden">A playful wrap-up, a compliment, a smile. The guest leaves with a memory, not with homework.</p>
+      </article>
+
+      <!-- step 9 -->
+      <article class="step">
+        <span class="step-ico">09/09</span>
+        <div class="step-num">9</div>
+        <div class="step-kicker" lang="he">חזרה</div>
+        <div class="step-kicker hidden" lang="en">Return</div>
+        <h3 lang="he">בפעם הבאה — עם חברים.</h3>
+        <h3 lang="en" class="hidden">Next time, with friends.</h3>
+        <p lang="he">לקוחות חוזרים. מביאים אנשים. מבקשים את אמילי — או דווקא מישהו אחר, כדי לנסות סגנון אחר.</p>
+        <p lang="en" class="hidden">Guests come back. They bring friends. They ask for Emily — or specifically for someone new to try a different style.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOR RESTAURANTS / FOR CUSTOMERS ============ -->
+<section class="section alt" id="restaurants">
+  <div class="wrap">
+    <header class="section-head">
+      <div class="section-num">02 / BOTH SIDES</div>
+      <h2 class="section-title display">
+        <span lang="he">שני סיפורים. אותו שולחן.</span>
+        <span lang="en">Two sides of the same table.</span>
+      </h2>
+      <p class="section-sub">
+        <span lang="he">המסעדה מרוויחה יותר מהשולחן; הלקוח יוצא עם חוויה. אותו רגע, שני רווחים.</span>
+        <span lang="en">The restaurant earns more per table; the customer walks out with a story. One moment, two wins.</span>
+      </p>
+    </header>
+
+    <div class="twocol">
+      <div class="col col--accent">
+        <span class="col-tag" lang="he">למסעדה</span>
+        <span class="col-tag hidden" lang="en">For restaurants</span>
+        <h3>
+          <span lang="he">תוסף חוויה. מרווח נוסף. אפס תפעול.</span>
+          <span lang="en">An experience add-on. Extra margin. Zero operational load.</span>
+        </h3>
+        <p class="col-sub">
+          <span lang="he">אנחנו מביאים את המנחים, המערכת והחוויה. אתם מקבלים תוספת של ₪50–60 לשולחן, בלי לשנות שום דבר בתפעול שלכם.</span>
+          <span lang="en">We bring the hosts, the system and the experience. You get a ₪50–60 uplift per table with zero changes to your floor workflow.</span>
+        </p>
+        <ul class="bullets">
+          <li><span lang="he">מנחה מגיע לשעות העומס שלך — לא לשעות המתות.</span><span lang="en" class="hidden">Hosts arrive during your peak hours, not dead hours.</span></li>
+          <li><span lang="he">חלוקת הכנסות הוגנת. אין תשלום חודשי.</span><span lang="en" class="hidden">Fair revenue share. No monthly fee.</span></li>
+          <li><span lang="he">כולל הדרכת מלצרים (15 דקות). זה הכל.</span><span lang="en" class="hidden">Includes a 15-min staff onboarding. That's it.</span></li>
+          <li><span lang="he">סילוק עצמי אם לא עובד. לא מחייבים אותך.</span><span lang="en" class="hidden">We walk away if it doesn't work. No lock-in.</span></li>
+          <li><span lang="he">מעלה חזרת לקוחות — במיוחד קהל 25–40.</span><span lang="en" class="hidden">Drives return rates, especially with the 25–40 crowd.</span></li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <span class="col-tag" lang="he">ללקוח</span>
+        <span class="col-tag hidden" lang="en">For customers</span>
+        <h3>
+          <span lang="he">רגע חוויה. באמצע הקפה. בלי שיעור.</span>
+          <span lang="en">A moment of real fun. Mid-coffee. Without the lesson vibe.</span>
+        </h3>
+        <p class="col-sub">
+          <span lang="he">אנחנו לא מלמדים. אנחנו בודקים מי שורד איתנו אנגלית — עם הרבה צחוקים ואפס שיפוטיות.</span>
+          <span lang="en">We don't teach. We see who can survive English with us — plenty of laughs, zero judgement.</span>
+        </p>
+        <ul class="bullets">
+          <li><span lang="he">10–15 דקות. אפשר לעצור מתי שרוצים.</span><span lang="en" class="hidden">10–15 minutes. You can stop any time.</span></li>
+          <li><span lang="he">מנחים דוברי שפת אם — קנדה, אירלנד, אוסטרליה, ניו זילנד.</span><span lang="en" class="hidden">Native-speaking hosts from Canada, Ireland, Australia, New Zealand.</span></li>
+          <li><span lang="he">שיחה, לא תרגיל. ילדים, זוגות, חבורות — כולם בפנים.</span><span lang="en" class="hidden">Conversation, not drills. Kids, couples, groups — all welcome.</span></li>
+          <li><span lang="he">בלי חשיפה. אם לא בא לך — פשוט אוכלים.</span><span lang="en" class="hidden">No exposure. Not in the mood? You just eat.</span></li>
+          <li><span lang="he">ללא הרשמה, בלי חשבון. תגיע, תאכל, תצחק.</span><span lang="en" class="hidden">No signup, no account. Show up, eat, laugh.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOSTS (POKEMON CARDS) ============ -->
+<section class="section" id="hosts">
+  <div class="wrap">
+    <header class="section-head">
+      <div class="section-num">03 / HOSTS</div>
+      <h2 class="section-title display">
+        <span lang="he">המנחים. אספו את כולם.</span>
+        <span lang="en">The hosts. Gotta meet 'em all.</span>
+      </h2>
+      <p class="section-sub">
+        <span lang="he">כל מנחה — דמות. סגנון שונה, מדינה שונה, זווית שונה. הלקוחות מבקשים אותם לפי שם.</span>
+        <span lang="en">Every host is a character. Different style, different country, different energy. Regulars ask for them by name.</span>
+      </p>
+    </header>
+
+    <div class="hosts-grid" id="hostsGrid">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="section alt" id="partners">
+  <div class="wrap">
+    <header class="section-head">
+      <div class="section-num">04 / PARTNERS</div>
+      <h2 class="section-title display">
+        <span lang="he">מקומות שכבר מארחים אותנו.</span>
+        <span lang="en">Cafes already hosting us.</span>
+      </h2>
+      <p class="section-sub">
+        <span lang="he">חמש מסעדות בתל אביב הן הבית של הפיילוט. אנחנו מתחילים קטן, כדי להישאר טובים.</span>
+        <span lang="en">Five Tel Aviv venues are home base for the pilot. We're starting small to stay sharp.</span>
+      </p>
+    </header>
+
+    <div class="partners-grid">
+      <div class="partner">
+        Greg
+        <span class="tag" lang="he">אבן גבירול</span>
+        <span class="tag hidden" lang="en">Ibn Gvirol</span>
+      </div>
+      <div class="partner">
+        Biga
+        <span class="tag" lang="he">רוטשילד</span>
+        <span class="tag hidden" lang="en">Rothschild</span>
+      </div>
+      <div class="partner">
+        Landwer
+        <span class="tag" lang="he">בזל</span>
+        <span class="tag hidden" lang="en">Basel</span>
+      </div>
+      <div class="partner">
+        Cafe<br/>Noir
+        <span class="tag" lang="he">שינקין</span>
+        <span class="tag hidden" lang="en">Sheinkin</span>
+      </div>
+      <div class="partner">
+        Benedict
+        <span class="tag" lang="he">דיזנגוף</span>
+        <span class="tag hidden" lang="en">Dizengoff</span>
+      </div>
+      <div class="partner" style="background: var(--accent); color: var(--accent-ink); font-size: 16px;">
+        <span lang="he">+ הבא בתור?</span>
+        <span lang="en" class="hidden">+ You next?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="section" id="video">
+  <div class="wrap-narrow">
+    <header class="section-head">
+      <div class="section-num">05 / SEE IT</div>
+      <h2 class="section-title display">
+        <span lang="he">דקה וחצי מתוך שולחן אמיתי.</span>
+        <span lang="en">90 seconds from a real table.</span>
+      </h2>
+      <p class="section-sub">
+        <span lang="he">זה לא promo מעובד. זה שולחן שלקח את ההצעה ולא הפסיק לצחוק.</span>
+        <span lang="en">Not a polished promo. Just a table that said yes and couldn't stop laughing.</span>
+      </p>
+    </header>
+
+    <div class="video-frame" role="button" tabindex="0" aria-label="Play demo">
+      <div class="video-frame-inner">
+        <span class="video-badge">● REC · Cafe Biga · Tel Aviv</span>
+        <div class="play-btn" aria-hidden="true">▶</div>
+        <span class="video-caption">
+          <span lang="he">אמילי · שולחן 7 · יום שני בבוקר</span>
+          <span lang="en" class="hidden">Emily · Table 7 · Monday morning</span>
+        </span>
+        <span class="video-ts">01:27</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section alt">
+  <div class="wrap">
+    <header class="section-head">
+      <div class="section-num">06 / WORD ON THE STREET</div>
+      <h2 class="section-title display">
+        <span lang="he">ממי שכבר ישב בצד השני של השולחן.</span>
+        <span lang="en">From people who already sat on the other side of the table.</span>
+      </h2>
+    </header>
+
+    <div class="testis">
+      <article class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote" lang="he">“חשבתי שזה יהיה מביך. זה הכי לא היה מביך. אמילי פשוט צחקה איתנו. חזרנו שוב ביום שישי.”</p>
+        <p class="testi-quote hidden" lang="en">"I thought it'd be awkward. It was the least awkward thing. Emily just laughed with us. We came back on Friday."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ד</div>
+          <div class="testi-meta">
+            <strong lang="he">דנה ק׳</strong><strong lang="en" class="hidden">Dana K.</strong>
+            <span lang="he">Greg · ינואר 26</span>
+            <span lang="en" class="hidden">Greg · Jan 26</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote" lang="he">“הילד שלי, שבחיים לא פותח פה בשפה זרה, דיבר איתה 12 דקות. לא יודע מה היא עשתה לו.”</p>
+        <p class="testi-quote hidden" lang="en">"My kid, who never opens his mouth in English, spoke with her for 12 minutes. No idea what she did to him."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">י</div>
+          <div class="testi-meta">
+            <strong lang="he">יוסי מ׳</strong><strong lang="en" class="hidden">Yossi M.</strong>
+            <span lang="he">Biga · פברואר 26</span>
+            <span lang="en" class="hidden">Biga · Feb 26</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote" lang="he">“אני מנהל את Biga. מוסיף ~₪400 ליום בכלום תפעול. החוויה מדהימה. הצוות שלי גם מרוצה.”</p>
+        <p class="testi-quote hidden" lang="en">"I run Biga. It adds about ₪400 a day with zero operational cost. Guests love it, my team's into it."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ש</div>
+          <div class="testi-meta">
+            <strong lang="he">שחר — Biga</strong><strong lang="en" class="hidden">Shahar — Biga</strong>
+            <span lang="he">מנהל בית קפה</span>
+            <span lang="en" class="hidden">Cafe manager</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="wrap-narrow">
+    <header class="section-head">
+      <div class="section-num">07 / FAQ</div>
+      <h2 class="section-title display">
+        <span lang="he">שאלות שנשאלות.</span>
+        <span lang="en">Things people ask.</span>
+      </h2>
+    </header>
+
+    <div class="faq" id="faq-list">
+      <!-- injected by JS to keep HTML lean -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="cta-block">
+      <div>
+        <span class="label">
+          <span lang="he">להצטרפות כמסעדה</span>
+          <span lang="en">Join as a venue</span>
+        </span>
+        <h3>
+          <span lang="he">רוצה שלקוחות שלך יספרו על הארוחה אצלך למחרת?</span>
+          <span lang="en">Want your guests talking about the breakfast they had with you — tomorrow?</span>
+        </h3>
+        <p>
+          <span lang="he">השאר פרטים. נחזור תוך יום עבודה עם פיילוט בחינם של שני ימים.</span>
+          <span lang="en">Drop your details. We'll reply within a business day with a free two-day pilot offer.</span>
+        </p>
+        <div style="font-family: var(--mono-font); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; margin-top: 10px;">
+          hello@speakontheway.co · +972-50-000-0000
+        </div>
+      </div>
+
+      <form class="form" onsubmit="event.preventDefault(); alert('שנתנו מאיתנו!');">
+        <div class="field">
+          <label>
+            <span lang="he">שם המסעדה</span>
+            <span lang="en">Venue name</span>
+          </label>
+          <input type="text" placeholder="Cafe Biga, Rothschild" />
+        </div>
+        <div class="field">
+          <label>
+            <span lang="he">איש קשר</span>
+            <span lang="en">Contact person</span>
+          </label>
+          <input type="text" placeholder="Shahar" />
+        </div>
+        <div class="field">
+          <label>
+            <span lang="he">טלפון או אימייל</span>
+            <span lang="en">Phone or email</span>
+          </label>
+          <input type="text" placeholder="050-xxx-xxxx" />
+        </div>
+        <div class="field">
+          <label>
+            <span lang="he">מה שעת הזהב שלכם?</span>
+            <span lang="en">What's your peak hour?</span>
+          </label>
+          <select>
+            <option>08:00–10:00</option>
+            <option>10:00–12:00</option>
+            <option>12:00–14:00</option>
+            <option>16:00–18:00</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">
+          <span lang="he">שלחו לי הצעה</span>
+          <span lang="en">Send me a pilot</span>
+          <span class="arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <span lang="he">Speak on the Way · תל אביב · 2026</span>
+        <span lang="en" class="hidden">Speak on the Way · Tel Aviv · 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">
+          <span lang="he">פרטיות</span>
+          <span lang="en">Privacy</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ TWEAKS PANEL ============ -->
+<div class="tweaks-panel" id="tweaksPanel" role="dialog" aria-label="Tweaks">
+  <div class="tweaks-title">
+    <span>Tweaks</span>
+    <button class="tweaks-close" id="tweaksClose" aria-label="Close">×</button>
+  </div>
+  <div class="tweaks-group">
+    <span class="tweaks-label">Style</span>
+    <div class="tweaks-options" data-tweak="variant">
+      <button data-value="diner">Diner</button>
+      <button data-value="passport">Passport</button>
+      <button data-value="latenight">Late Night</button>
+    </div>
+  </div>
+  <div class="tweaks-group">
+    <span class="tweaks-label">Copy tone</span>
+    <div class="tweaks-options" data-tweak="tone">
+      <button data-value="serious">Serious</button>
+      <button data-value="fun">Fun</button>
+      <button data-value="bold">Bold</button>
+    </div>
+  </div>
+  <div class="tweaks-group">
+    <span class="tweaks-label">Language</span>
+    <div class="tweaks-options" data-tweak="lang" style="grid-template-columns: 1fr 1fr;">
+      <button data-value="he">עברית</button>
+      <button data-value="en">English</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const HOSTS = [
+  { name_he: 'אמילי', name_en: 'Emily', country: 'CA', flag: 'CANADA', initial: 'E', rank: 'Captain', hp: 'HP 120', style_he: 'קולית · יבשה · צוחקת עלייך בעדינות', style_en: 'Dry · deadpan · laughs at you nicely', langs: [{flag:'🇬🇧', name:'English', level:'Native'}, {flag:'🇫🇷', name:'Français', level:'B2'}], moves: [{ he: 'שבירת קרח', en: 'Icebreaker', dmg: '×4' }, { he: 'סרקזם קנדי', en: 'Canadian Snark', dmg: '×3' }] },
+  { name_he: 'ליאם', name_en: 'Liam', country: 'IE', flag: 'IRELAND', initial: 'L', rank: 'Bard', hp: 'HP 95', style_he: 'מספר סיפורים · חם · אנרגטי', style_en: 'Storyteller · warm · high energy', langs: [{flag:'🇬🇧', name:'English', level:'Native'}, {flag:'🇮🇪', name:'Gaeilge', level:'C1'}, {flag:'🇪🇸', name:'Español', level:'B1'}], moves: [{ he: 'סיפור מגלגל', en: 'Rolling Tale', dmg: '×5' }, { he: 'בדיחת פאב', en: 'Pub Joke', dmg: '×2' }] },
+  { name_he: 'מאיה', name_en: 'Maya', country: 'AU', flag: 'AUSTRALIA', initial: 'M', rank: 'Scout', hp: 'HP 110', style_he: 'שובבה · מהירה · מלכת המילים', style_en: 'Playful · fast · wordplay queen', langs: [{flag:'🇬🇧', name:'English', level:'Native'}, {flag:'🇪🇸', name:'Español', level:'C1'}, {flag:'🇮🇹', name:'Italiano', level:'B2'}], moves: [{ he: 'שאלת שטות', en: 'Silly Q', dmg: '×3' }, { he: 'קלאסיקה אוסי', en: 'Aussie Classic', dmg: '×4' }] },
+  { name_he: 'תיו', name_en: 'Theo', country: 'NZ', flag: 'NEW ZEALAND', initial: 'T', rank: 'Chef', hp: 'HP 100', style_he: 'רגוע · חכם · גנב חיוכים', style_en: 'Calm · clever · steals smiles', langs: [{flag:'🇬🇧', name:'English', level:'Native'}, {flag:'🇲🇦', name:'الدارجة', level:'C1'}, {flag:'🇷🇺', name:'Русский', level:'B2'}], moves: [{ he: 'שאלה מפתיעה', en: 'Curveball', dmg: '×4' }, { he: 'שתיקה נעימה', en: 'Quiet Beat', dmg: '×2' }] }
+];
+
+const FAQ = [
+  { q_he: 'זה שיעור אנגלית?', q_en: 'Is this an English lesson?',
+    a_he: 'ממש לא. זה שיחה קלילה של 10–15 דקות — עם משחקים וצחוקים, בלי דקדוק, בלי טסטים ובלי "תגיד משפט".',
+    a_en: 'Definitely not. It\'s a 10–15 minute conversation with games and laughs — no grammar, no tests, no "now you say a sentence."'
+  },
+  { q_he: 'מה אם אני לא יודע אנגלית בכלל?', q_en: "What if my English is really bad?",
+    a_he: 'מצוין. זה בדיוק הטעם. המנחים יודעים לעבוד בכל רמה — אפילו כשהתשובה היא hand gestures ושלוש מילים.',
+    a_en: "Even better. That's the point. Our hosts work at any level — even when the answer is three words and hand gestures."
+  },
+  { q_he: 'כמה זה עולה?', q_en: "How much is it?",
+    a_he: '₪50–60 תוספת לשולחן לסשן של 10–15 דק׳. אם תרצו להמשיך לסשן ארוך (30 דק׳) — המחיר הוא בהתאם. הכל נכנס לחשבון הרגיל.',
+    a_en: "₪50–60 add-on per table for a 10–15 minute session. An extended 30-minute session costs more, proportionally. Everything goes on the regular check."
+  },
+  { q_he: 'אני מנהל מסעדה. מה זה דורש ממני?', q_en: "I manage a cafe. What does it require from me?",
+    a_he: 'הדרכה של 15 דקות לצוות, שעות פעילות קבועות שנסכים עליהן ביחד, ומקום לשבת למנחה בזמן ההפסקות. זהו.',
+    a_en: "A 15-minute staff training, agreed-upon operating hours, and a seat for the host during breaks. That's it."
+  },
+  { q_he: 'יש אפשרות לבטל באמצע?', q_en: "Can I opt out mid-session?",
+    a_he: 'כן, בכל רגע. פשוט אומרים — והמנחה מאחלת בוקר טוב וממשיכה הלאה. שום מבוכה.',
+    a_en: "Yes, any time. You say the word, the host wishes you a good morning and moves on. Zero awkwardness."
+  },
+  { q_he: 'זה עובד לילדים / זוגות / קבוצות?', q_en: "Does it work for kids, couples, or groups?",
+    a_he: 'כן לשלושתם. כל מנחה מתאים את הסגנון לשולחן. חבורות של חמישה זה אפילו כיפי יותר.',
+    a_en: "Yes to all three. Each host adapts to the table. Groups of five are honestly even more fun."
+  }
+];
+
+// ==================== COPY TONES ====================
+// Tone-aware headline + subheadline variants
+const TONES = {
+  fun: {
+    h1_he: ['שיחה בשפה זרה שמגיעה', 'עם הקפה', ', לא עם שיעורי בית.'],
+    h1_en: ['A real conversation', 'served with coffee', ', no homework attached.'],
+    lede_he: 'אנחנו שולחים מנחה כריזמטי לשולחן שלך. 10–15 דקות של שיחה קלילה, משחקים וצחוקים — בלי "שיעור", בלי לחץ, בתוך הארוחה שכבר הזמנת.',
+    lede_en: 'We send a charismatic host to your table. 10–15 minutes of easy conversation, small games and plenty of laughs — no lesson, no pressure, right in the middle of the meal you already ordered.',
+    section2_he: 'תשע דקות. תשעה שלבים. אפס לחץ.',
+    section2_en: "Nine steps. No pressure. One honest moment at the table."
+  },
+  serious: {
+    h1_he: ['חוויית שיחה בשפה זרה', 'בתוך הארוחה', ', בלי פורמט של שיעור.'],
+    h1_en: ['An A real conversation experience', 'served at your table', ', without the classroom format.'],
+    lede_he: 'מנחים מנוסים דוברי שפת אם מנהלים סשן שיחה של 10–15 דקות לשולחן. חוויה מובנית, אופציונלית, מותאמת לרמת הסועדים.',
+    lede_en: 'Experienced native-speaking hosts run a 10–15 minute conversation session at your table. A structured, optional experience calibrated to each guest\'s level.',
+    section2_he: 'תשעה שלבים מוגדרים. תהליך חוזר ומדיד.',
+    section2_en: 'Nine defined steps. A repeatable, measurable process.'
+  },
+  bold: {
+    h1_he: ['מספיק עם שיעורי אנגלית.', 'תזמינו שולחן', ', לא קורס.'],
+    h1_en: ['Enough with English lessons.', 'Book a table', ', not a course.'],
+    lede_he: 'אתה יושב. אתה אוכל. מגיעה אמילי מקנדה. 10 דקות אחר כך אתה מדבר אנגלית ולא שמת לב. זה הכל.',
+    lede_en: "You sit. You eat. Emily from Canada shows up. Ten minutes later you're speaking English without noticing. That's the trick.",
+    section2_he: 'תשעה שלבים. אפס חרטא. בואו נלך.',
+    section2_en: 'Nine steps. No fluff. Let\'s go.'
+  }
+};
+
+// ==================== RENDER ====================
+function renderHosts() {
+  const grid = document.getElementById('hostsGrid');
+  grid.innerHTML = HOSTS.map(h => `
+    <article class="host-card" tabindex="0">
+      <div class="host-card-frame">
+        <span class="host-card-rank">${h.rank}</span>
+        <span class="host-card-country">${h.flag}</span>
+        <span class="host-card-portrait">${h.initial}</span>
+        <span class="host-card-hp">${h.hp}</span>
+      </div>
+      <div class="host-card-body">
+        <h4 class="host-card-name">
+          <span lang="he">${h.name_he} <span style="opacity:0.5; font-size:14px;">· ${h.country}</span></span>
+          <span lang="en">${h.name_en} <span style="opacity:0.5; font-size:14px;">· ${h.country}</span></span>
+        </h4>
+        ${h.langs ? `<div class="host-card-langs">${h.langs.map(l => `<span class="hlang"><span class="hlang-flag">${l.flag}</span><span class="hlang-name">${l.name}</span><span class="hlang-level">${l.level}</span></span>`).join('')}</div>` : ''}
+        <p class="host-card-style">
+          <span lang="he">${h.style_he}</span>
+          <span lang="en">${h.style_en}</span>
+        </p>
+        <div class="host-card-moves">
+          ${h.moves.map(m => `
+            <div class="host-card-move">
+              <strong>
+                <span lang="he">${m.he}</span>
+                <span lang="en">${m.en}</span>
+              </strong>
+              <span>${m.dmg}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderFaq() {
+  const list = document.getElementById('faq-list');
+  list.innerHTML = FAQ.map((f, i) => `
+    <div class="faq-item" data-open="${i === 0}">
+      <button class="faq-q" aria-expanded="${i === 0}">
+        <span>
+          <span lang="he">${f.q_he}</span>
+          <span lang="en">${f.q_en}</span>
+        </span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>
+          <span lang="he">${f.a_he}</span>
+          <span lang="en">${f.a_en}</span>
+        </p>
+      </div>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const open = item.getAttribute('data-open') === 'true';
+      item.setAttribute('data-open', String(!open));
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+}
+
+// ==================== LANGUAGE SWITCH ====================
+function applyLang(lang) {
+  document.body.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+  document.querySelectorAll('[lang]').forEach(el => {
+    if (el.getAttribute('lang') === lang) el.classList.remove('hidden');
+    else el.classList.add('hidden');
+  });
+  applyTone(document.body.getAttribute('data-tone') || 'fun', lang);
+}
+
+// ==================== TONE SWITCH ====================
+function applyTone(tone, lang) {
+  document.body.setAttribute('data-tone', tone);
+  const t = TONES[tone];
+  lang = lang || document.body.getAttribute('data-lang') || 'he';
+
+  // Update main headline
+  const h1He = document.querySelector('h1.h1[lang="he"]');
+  const h1En = document.querySelector('h1.h1[lang="en"]');
+  if (h1He) h1He.innerHTML = `${t.h1_he[0]} <em>${t.h1_he[1]}</em>${t.h1_he[2]}`;
+  if (h1En) h1En.innerHTML = `${t.h1_en[0]} <em>${t.h1_en[1]}</em>${t.h1_en[2]}`;
+
+  const ledeHe = document.querySelector('.lede[lang="he"]');
+  const ledeEn = document.querySelector('.lede[lang="en"]');
+  if (ledeHe) ledeHe.textContent = t.lede_he;
+  if (ledeEn) ledeEn.textContent = t.lede_en;
+
+  // Update "how" section title
+  const s2He = document.querySelector('#how .section-title [lang="he"]');
+  const s2En = document.querySelector('#how .section-title [lang="en"]');
+  if (s2He) s2He.textContent = t.section2_he;
+  if (s2En) s2En.textContent = t.section2_en;
+
+  // Hero CTA copy (uses hardcoded spans)
+  document.querySelectorAll('[data-tone-he-fun], [data-tone-he-serious], [data-tone-he-bold], [data-tone-en-fun], [data-tone-en-serious], [data-tone-en-bold]').forEach(el => {
+    const elLang = el.getAttribute('lang');
+    const matches = el.hasAttribute(`data-tone-${elLang}-${tone}`) && elLang === lang;
+    el.hidden = !matches;
+  });
+}
+
+// ==================== TWEAKS ====================
+function applyTweaks(t) {
+  document.body.setAttribute('data-variant', t.variant);
+  applyLang(t.lang);
+  applyTone(t.tone, t.lang);
+
+  // Sync panel buttons
+  document.querySelectorAll('.tweaks-options').forEach(group => {
+    const key = group.getAttribute('data-tweak');
+    group.querySelectorAll('button').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-value') === t[key]));
+    });
+  });
+}
+
+const state = { ...TWEAKS };
+
+function updateTweak(key, value) {
+  state[key] = value;
+  applyTweaks(state);
+  // persist
+  window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [key]: value } }, '*');
+}
+
+// ==================== EDIT MODE (TWEAKS TOGGLE) ====================
+const panel = document.getElementById('tweaksPanel');
+window.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.type === '__activate_edit_mode') panel.classList.add('open');
+  if (d.type === '__deactivate_edit_mode') panel.classList.remove('open');
+});
+// register first, then announce
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+document.getElementById('tweaksClose').addEventListener('click', () => panel.classList.remove('open'));
+
+document.querySelectorAll('.tweaks-options').forEach(group => {
+  const key = group.getAttribute('data-tweak');
+  group.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-value]');
+    if (!btn) return;
+    updateTweak(key, btn.getAttribute('data-value'));
+  });
+});
+
+// ==================== LANG TOGGLE NAV ====================
+document.getElementById('langToggle').addEventListener('click', () => {
+  updateTweak('lang', state.lang === 'he' ? 'en' : 'he');
+});
+
+// ==================== HERO ROTATOR ====================
+const ROTATOR_HE = ['עם הקפה', 'בחוף הים', 'בפארק', 'על הגג', 'בכל מקום'];
+const ROTATOR_EN = ['with coffee', 'at the beach', 'in the park', 'on a rooftop', 'anywhere'];
+function initRotator() {
+  // Find <em> inside the hero h1s and wrap their content in a rotator span
+  document.querySelectorAll('.hero h1 em').forEach(em => {
+    const lang = em.closest('[lang]')?.getAttribute('lang') || 'he';
+    if (!em.querySelector('.rotator')) {
+      const span = document.createElement('span');
+      span.className = 'rotator';
+      span.setAttribute('data-rotator', lang);
+      span.textContent = em.textContent;
+      span.style.transition = 'opacity 260ms ease';
+      span.style.display = 'inline-block';
+      em.textContent = '';
+      em.appendChild(span);
+    }
+  });
+  let rotIdx = 0;
+  setInterval(() => {
+    rotIdx = (rotIdx + 1) % ROTATOR_HE.length;
+    document.querySelectorAll('[data-rotator]').forEach(el => {
+      const list = el.getAttribute('data-rotator') === 'he' ? ROTATOR_HE : ROTATOR_EN;
+      el.style.opacity = '0';
+      setTimeout(() => { el.textContent = list[rotIdx]; el.style.opacity = '1'; }, 280);
+    });
+  }, 2600);
+}
+// Run after DOM is stable (applyTweaks etc)
+setTimeout(initRotator, 300);
+
+// ==================== BOOT ====================
+renderHosts();
+renderFaq();
+applyTweaks(state);
+</script>
+
+</body>
+</html>
