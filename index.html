@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Speak on the Way — שיחה באנגלית בזמן ארוחה</title>
+<title>Speak on the Way — שיחה בשפה זרה בזמן ארוחה</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -265,6 +265,39 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
   }
   body[data-variant="diner"] .h1 em { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
   body[data-variant="passport"] .h1 em { font-family: 'Instrument Serif', serif; font-style: italic; }
+
+  .lang-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin: 18px 0 22px;
+    padding: 10px 12px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
+  }
+  .lang-strip-label {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-inline-end: 6px;
+  }
+  .lang-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  body[data-variant="diner"] .lang-chip { background: #FFF9EF; }
+  body[data-variant="latenight"] .lang-chip { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+  @media (max-width: 720px) {
+    .lang-strip { padding: 8px 10px; gap: 5px; }
+    .lang-chip { font-size: 12px; padding: 3px 8px; }
+  }
 
   .lede {
     font-size: clamp(16px, 1.5vw, 19px);
@@ -658,6 +691,31 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
     padding: 4px 10px;
     border-radius: 4px;
   }
+  .host-card-langs {
+    display: flex; flex-wrap: wrap; gap: 5px;
+    margin: 8px 0 10px;
+  }
+  .hlang {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px;
+    font-size: 11px;
+    background: color-mix(in srgb, var(--fg) 5%, transparent);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .hlang-flag { font-size: 13px; line-height: 1; }
+  .hlang-name { font-weight: 600; }
+  .hlang-level {
+    font-family: var(--mono-font);
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+  body[data-variant="latenight"] .hlang-level { color: var(--bg); }
+
   .host-card-body { padding: 12px 4px 6px; }
   .host-card-name {
     font-family: var(--display-font-he);
@@ -1170,17 +1228,29 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
       <div>
         <span class="kicker">
           <span class="kicker-dot"></span>
-          <span lang="he">חוויה חברתית בזמן ארוחה · Tel Aviv</span>
-          <span lang="en">A tableside social moment · Tel Aviv</span>
+          <span lang="he">שפות חיות בזמן ארוחה · Tel Aviv</span>
+          <span lang="en">Living languages tableside · Tel Aviv</span>
         </span>
 
         <h1 class="h1 display" lang="he">
-          שיחה באנגלית שמגיעה <em><span class="rotator" data-rotator="he">עם הקפה</span></em>, לא עם שיעורי בית.
+          שיחה בשפה זרה שמגיעה <em><span class="rotator" data-rotator="he">עם הקפה</span></em>, לא עם שיעורי בית.
         </h1>
         <h1 class="h1 display hidden" lang="en">
-          English conversation <em><span class="rotator" data-rotator="en">served with coffee</span></em>, no homework attached.
+          A real conversation <em><span class="rotator" data-rotator="en">served with coffee</span></em>, no homework attached.
         </h1>
 
+        <div class="lang-strip" aria-label="שפות זמינות">
+          <span class="lang-strip-label" lang="he">שפות זמינות:</span>
+          <span class="lang-strip-label" lang="en">Available in:</span>
+          <span class="lang-chip">🇬🇧 English</span>
+          <span class="lang-chip">🇪🇸 Español</span>
+          <span class="lang-chip">🇫🇷 Français</span>
+          <span class="lang-chip">🇷🇺 Русский</span>
+          <span class="lang-chip">🇲🇦 الدارجة</span>
+          <span class="lang-chip">🇮🇹 Italiano</span>
+          <span class="lang-chip">🇵🇹 Português</span>
+          <span class="lang-chip">🇩🇪 Deutsch</span>
+        </div>
         <p class="lede" lang="he">
           אנחנו שולחים מנחה כריזמטי לשולחן שלך. 10–15 דקות של שיחה קלילה,
           משחקים וצחוקים — בלי “שיעור”, בלי לחץ, בתוך הארוחה שכבר הזמנת.
@@ -1233,7 +1303,7 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
           <div class="row"><span>Flat white</span><span>16.00</span></div>
           <div class="row"><span>Shakshuka</span><span>52.00</span></div>
           <div class="row"><span>OJ, fresh</span><span>22.00</span></div>
-          <div class="row" style="color: var(--accent); font-weight: 700;"><span>+ English w/ Emily</span><span>55.00</span></div>
+          <div class="row" style="color: var(--accent); font-weight: 700;"><span>+ Chat w/ Emily</span><span>55.00</span></div>
           <div class="row total"><span>TOTAL</span><span>145.00</span></div>
           <div class="stamp">SPEAKING ✓</div>
         </div>
@@ -1244,8 +1314,8 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
         </div>
 
         <div class="scene-bubble">
-          <span lang="he">“היי, אני אמילי מקנדה — בודקת מי פה שורד אנגלית איתי.”</span>
-          <span lang="en">"Hi, I'm Emily from Canada — let's see who survives English with me."</span>
+          <span lang="he">“היי, אני אמילי מקנדה — בודקת מי פה שורד שיחה איתי.”</span>
+          <span lang="en">"Hi, I'm Emily from Canada — let's see who survives a chat with me."</span>
           <span class="scene-bubble-tag" lang="he">Emily · 00:12</span>
           <span class="scene-bubble-tag" lang="en">Emily · 00:12</span>
         </div>
@@ -1328,8 +1398,8 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
         <div class="step-kicker hidden" lang="en">A soft mention</div>
         <h3 lang="he">המלצרית מזכירה את האופציה.</h3>
         <h3 lang="en" class="hidden">The server mentions the option.</h3>
-        <p lang="he">“אגב, יש לנו גם חוויה קצרה של שיחה באנגלית לשולחן, אם בא לכם אני אקרא למישהו.” לא מחיר, לא לחץ, רק אופציה.</p>
-        <p lang="en" class="hidden">"By the way — we also do a short English conversation experience for the table, want me to send someone over?" No price tag, no pressure, just an option.</p>
+        <p lang="he">“אגב, יש לנו גם חוויה קצרה של שיחה בשפה זרה לשולחן, אם בא לכם אני אקרא למישהו.” לא מחיר, לא לחץ, רק אופציה.</p>
+        <p lang="en" class="hidden">"By the way — we also do a short A real conversation experience for the table, want me to send someone over?" No price tag, no pressure, just an option.</p>
       </article>
 
       <!-- step 3 -->
@@ -1352,8 +1422,8 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
         <div class="step-kicker hidden" lang="en">Host enters</div>
         <h3 lang="he">אמילי מגיעה לשולחן.</h3>
         <h3 lang="en" class="hidden">Emily walks up to the table.</h3>
-        <p lang="he">“היי, אני אמילי מקנדה — אני בודקת מי פה שורד אנגלית איתי.” שבירת קרח מיידית, בלי פורמליות.</p>
-        <p lang="en" class="hidden">"Hi, I'm Emily from Canada — let's see who survives English with me." Instant icebreaker, zero formality.</p>
+        <p lang="he">“היי, אני אמילי מקנדה — אני בודקת מי פה שורד שיחה איתי.” שבירת קרח מיידית, בלי פורמליות.</p>
+        <p lang="en" class="hidden">"Hi, I'm Emily from Canada — let's see who survives a chat with me." Instant icebreaker, zero formality.</p>
       </article>
 
       <!-- step 5 -->
@@ -1468,7 +1538,7 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
         </p>
         <ul class="bullets">
           <li><span lang="he">10–15 דקות. אפשר לעצור מתי שרוצים.</span><span lang="en" class="hidden">10–15 minutes. You can stop any time.</span></li>
-          <li><span lang="he">מנחים דוברי אנגלית ילידית — קנדה, אירלנד, אוסטרליה, ניו זילנד.</span><span lang="en" class="hidden">Native-speaking hosts from Canada, Ireland, Australia, New Zealand.</span></li>
+          <li><span lang="he">מנחים דוברי שפת אם — קנדה, אירלנד, אוסטרליה, ניו זילנד.</span><span lang="en" class="hidden">Native-speaking hosts from Canada, Ireland, Australia, New Zealand.</span></li>
           <li><span lang="he">שיחה, לא תרגיל. ילדים, זוגות, חבורות — כולם בפנים.</span><span lang="en" class="hidden">Conversation, not drills. Kids, couples, groups — all welcome.</span></li>
           <li><span lang="he">בלי חשיפה. אם לא בא לך — פשוט אוכלים.</span><span lang="en" class="hidden">No exposure. Not in the mood? You just eat.</span></li>
           <li><span lang="he">ללא הרשמה, בלי חשבון. תגיע, תאכל, תצחק.</span><span lang="en" class="hidden">No signup, no account. Show up, eat, laugh.</span></li>
@@ -1605,7 +1675,7 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
 
       <article class="testi">
         <div class="testi-stars">★★★★★</div>
-        <p class="testi-quote" lang="he">“הילד שלי, שבחיים לא פותח פה באנגלית, דיבר איתה 12 דקות. לא יודע מה היא עשתה לו.”</p>
+        <p class="testi-quote" lang="he">“הילד שלי, שבחיים לא פותח פה בשפה זרה, דיבר איתה 12 דקות. לא יודע מה היא עשתה לו.”</p>
         <p class="testi-quote hidden" lang="en">"My kid, who never opens his mouth in English, spoke with her for 12 minutes. No idea what she did to him."</p>
         <div class="testi-author">
           <div class="testi-avatar">י</div>
@@ -1771,10 +1841,10 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
 <script>
 // ==================== DATA ====================
 const HOSTS = [
-  { name_he: 'אמילי', name_en: 'Emily', country: 'CA', flag: 'CANADA', initial: 'E', rank: 'Captain', hp: 'HP 120', style_he: 'קולית · יבשה · צוחקת עלייך בעדינות', style_en: 'Dry · deadpan · laughs at you nicely', moves: [{ he: 'שבירת קרח', en: 'Icebreaker', dmg: '×4' }, { he: 'סרקזם קנדי', en: 'Canadian Snark', dmg: '×3' }] },
-  { name_he: 'ליאם', name_en: 'Liam', country: 'IE', flag: 'IRELAND', initial: 'L', rank: 'Bard', hp: 'HP 95', style_he: 'מספר סיפורים · חם · אנרגטי', style_en: 'Storyteller · warm · high energy', moves: [{ he: 'סיפור מגלגל', en: 'Rolling Tale', dmg: '×5' }, { he: 'בדיחת פאב', en: 'Pub Joke', dmg: '×2' }] },
-  { name_he: 'מאיה', name_en: 'Maya', country: 'AU', flag: 'AUSTRALIA', initial: 'M', rank: 'Scout', hp: 'HP 110', style_he: 'שובבה · מהירה · מלכת המילים', style_en: 'Playful · fast · wordplay queen', moves: [{ he: 'שאלת שטות', en: 'Silly Q', dmg: '×3' }, { he: 'קלאסיקה אוסי', en: 'Aussie Classic', dmg: '×4' }] },
-  { name_he: 'תיו', name_en: 'Theo', country: 'NZ', flag: 'NEW ZEALAND', initial: 'T', rank: 'Chef', hp: 'HP 100', style_he: 'רגוע · חכם · גנב חיוכים', style_en: 'Calm · clever · steals smiles', moves: [{ he: 'שאלה מפתיעה', en: 'Curveball', dmg: '×4' }, { he: 'שתיקה נעימה', en: 'Quiet Beat', dmg: '×2' }] }
+  { name_he: 'אמילי', name_en: 'Emily', country: 'CA', flag: 'CANADA', initial: 'E', rank: 'Captain', hp: 'HP 120', style_he: 'קולית · יבשה · צוחקת עלייך בעדינות', style_en: 'Dry · deadpan · laughs at you nicely', langs: [{flag:'🇬🇧', name:'English', level:'Native'}, {flag:'🇫🇷', name:'Français', level:'B2'}], moves: [{ he: 'שבירת קרח', en: 'Icebreaker', dmg: '×4' }, { he: 'סרקזם קנדי', en: 'Canadian Snark', dmg: '×3' }] },
+  { name_he: 'ליאם', name_en: 'Liam', country: 'IE', flag: 'IRELAND', initial: 'L', rank: 'Bard', hp: 'HP 95', style_he: 'מספר סיפורים · חם · אנרגטי', style_en: 'Storyteller · warm · high energy', langs: [{flag:'🇬🇧', name:'English', level:'Native'}, {flag:'🇮🇪', name:'Gaeilge', level:'C1'}, {flag:'🇪🇸', name:'Español', level:'B1'}], moves: [{ he: 'סיפור מגלגל', en: 'Rolling Tale', dmg: '×5' }, { he: 'בדיחת פאב', en: 'Pub Joke', dmg: '×2' }] },
+  { name_he: 'מאיה', name_en: 'Maya', country: 'AU', flag: 'AUSTRALIA', initial: 'M', rank: 'Scout', hp: 'HP 110', style_he: 'שובבה · מהירה · מלכת המילים', style_en: 'Playful · fast · wordplay queen', langs: [{flag:'🇬🇧', name:'English', level:'Native'}, {flag:'🇪🇸', name:'Español', level:'C1'}, {flag:'🇮🇹', name:'Italiano', level:'B2'}], moves: [{ he: 'שאלת שטות', en: 'Silly Q', dmg: '×3' }, { he: 'קלאסיקה אוסי', en: 'Aussie Classic', dmg: '×4' }] },
+  { name_he: 'תיו', name_en: 'Theo', country: 'NZ', flag: 'NEW ZEALAND', initial: 'T', rank: 'Chef', hp: 'HP 100', style_he: 'רגוע · חכם · גנב חיוכים', style_en: 'Calm · clever · steals smiles', langs: [{flag:'🇬🇧', name:'English', level:'Native'}, {flag:'🇲🇦', name:'الدارجة', level:'C1'}, {flag:'🇷🇺', name:'Русский', level:'B2'}], moves: [{ he: 'שאלה מפתיעה', en: 'Curveball', dmg: '×4' }, { he: 'שתיקה נעימה', en: 'Quiet Beat', dmg: '×2' }] }
 ];
 
 const FAQ = [
@@ -1808,17 +1878,17 @@ const FAQ = [
 // Tone-aware headline + subheadline variants
 const TONES = {
   fun: {
-    h1_he: ['שיחה באנגלית שמגיעה', 'עם הקפה', ', לא עם שיעורי בית.'],
-    h1_en: ['English conversation', 'served with coffee', ', no homework attached.'],
+    h1_he: ['שיחה בשפה זרה שמגיעה', 'עם הקפה', ', לא עם שיעורי בית.'],
+    h1_en: ['A real conversation', 'served with coffee', ', no homework attached.'],
     lede_he: 'אנחנו שולחים מנחה כריזמטי לשולחן שלך. 10–15 דקות של שיחה קלילה, משחקים וצחוקים — בלי "שיעור", בלי לחץ, בתוך הארוחה שכבר הזמנת.',
     lede_en: 'We send a charismatic host to your table. 10–15 minutes of easy conversation, small games and plenty of laughs — no lesson, no pressure, right in the middle of the meal you already ordered.',
     section2_he: 'תשע דקות. תשעה שלבים. אפס לחץ.',
     section2_en: "Nine steps. No pressure. One honest moment at the table."
   },
   serious: {
-    h1_he: ['חוויית שיחה באנגלית', 'בתוך הארוחה', ', בלי פורמט של שיעור.'],
-    h1_en: ['An English conversation experience', 'served at your table', ', without the classroom format.'],
-    lede_he: 'מנחים מנוסים דוברי אנגלית ילידית מנהלים סשן שיחה של 10–15 דקות לשולחן. חוויה מובנית, אופציונלית, מותאמת לרמת הסועדים.',
+    h1_he: ['חוויית שיחה בשפה זרה', 'בתוך הארוחה', ', בלי פורמט של שיעור.'],
+    h1_en: ['An A real conversation experience', 'served at your table', ', without the classroom format.'],
+    lede_he: 'מנחים מנוסים דוברי שפת אם מנהלים סשן שיחה של 10–15 דקות לשולחן. חוויה מובנית, אופציונלית, מותאמת לרמת הסועדים.',
     lede_en: 'Experienced native-speaking hosts run a 10–15 minute conversation session at your table. A structured, optional experience calibrated to each guest\'s level.',
     section2_he: 'תשעה שלבים מוגדרים. תהליך חוזר ומדיד.',
     section2_en: 'Nine defined steps. A repeatable, measurable process.'
@@ -1849,6 +1919,7 @@ function renderHosts() {
           <span lang="he">${h.name_he} <span style="opacity:0.5; font-size:14px;">· ${h.country}</span></span>
           <span lang="en">${h.name_en} <span style="opacity:0.5; font-size:14px;">· ${h.country}</span></span>
         </h4>
+        ${h.langs ? `<div class="host-card-langs">${h.langs.map(l => `<span class="hlang"><span class="hlang-flag">${l.flag}</span><span class="hlang-name">${l.name}</span><span class="hlang-level">${l.level}</span></span>`).join('')}</div>` : ''}
         <p class="host-card-style">
           <span lang="he">${h.style_he}</span>
           <span lang="en">${h.style_en}</span>
@@ -1993,8 +2064,8 @@ document.getElementById('langToggle').addEventListener('click', () => {
 });
 
 // ==================== HERO ROTATOR ====================
-const ROTATOR_HE = ['עם הקפה', 'בחוף הים', 'בפארק', 'עם הבירה', 'על הגג', 'בסלון שלכם'];
-const ROTATOR_EN = ['with coffee', 'at the beach', 'in the park', 'with cold beer', 'on a rooftop', 'at your place'];
+const ROTATOR_HE = ['עם הקפה', 'בחוף הים', 'בפארק', 'על הגג', 'בכל מקום'];
+const ROTATOR_EN = ['with coffee', 'at the beach', 'in the park', 'on a rooftop', 'anywhere'];
 function initRotator() {
   // Find <em> inside the hero h1s and wrap their content in a rotator span
   document.querySelectorAll('.hero h1 em').forEach(em => {

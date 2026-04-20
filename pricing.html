@@ -477,6 +477,34 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
   }
 
   .label-optional { opacity: 0.55; font-weight: 400; font-size: 12px; margin-inline-start: 4px; }
+  .lang-picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .lang-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: transparent;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-align: start;
+    font-family: inherit; color: inherit;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  .lang-btn:hover { border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+  .lang-btn.is-active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  body[data-variant="latenight"] .lang-btn.is-active { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .lang-flag { font-size: 22px; line-height: 1; }
+  .lang-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .lang-txt b { font-weight: 600; font-size: 14px; line-height: 1.1; }
+  .lang-txt em { font-style: normal; font-size: 11px; opacity: 0.6; }
+
   .host-picker {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -1018,7 +1046,7 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
       בחרו מסלול. שלמו פעם <em>אחת</em>. בואו לאכול.
     </h1>
     <p class="page-sub">
-      כל המסלולים כוללים מע"מ, חוויה בבית קפה שותף, ומנחה דובר אנגלית ילידית. בלי הרשמה, בלי חברות, בלי אותיות קטנות.
+      כל המסלולים כוללים מע"מ, חוויה בכל מקום, בשפה שבא לכם — מנחה דובר שפת אם (אנגלית, ספרדית, צרפתית, רוסית ועוד). בלי הרשמה, בלי חברות, בלי אותיות קטנות.
     </p>
 
     <div class="billing-toggle" role="tablist" aria-label="סוג חיוב">
@@ -1096,6 +1124,44 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
               <input type="number" id="f-qty" value="2" min="1" max="12" />
               <button type="button" id="qty-plus" aria-label="הוסף">+</button>
             </div>
+          </div>
+          <div class="field full">
+            <label>שפה <span class="label-optional">· בוחרים את שפת השיחה</span></label>
+            <div class="lang-picker" id="lang-picker" role="radiogroup" aria-label="בחירת שפה">
+              <button type="button" class="lang-btn is-active" data-lang="en" role="radio" aria-checked="true">
+                <span class="lang-flag">🇬🇧</span>
+                <span class="lang-txt"><b>English</b><em>אנגלית</em></span>
+              </button>
+              <button type="button" class="lang-btn" data-lang="es" role="radio" aria-checked="false">
+                <span class="lang-flag">🇪🇸</span>
+                <span class="lang-txt"><b>Español</b><em>ספרדית</em></span>
+              </button>
+              <button type="button" class="lang-btn" data-lang="fr" role="radio" aria-checked="false">
+                <span class="lang-flag">🇫🇷</span>
+                <span class="lang-txt"><b>Français</b><em>צרפתית</em></span>
+              </button>
+              <button type="button" class="lang-btn" data-lang="ru" role="radio" aria-checked="false">
+                <span class="lang-flag">🇷🇺</span>
+                <span class="lang-txt"><b>Русский</b><em>רוסית</em></span>
+              </button>
+              <button type="button" class="lang-btn" data-lang="ma" role="radio" aria-checked="false">
+                <span class="lang-flag">🇲🇦</span>
+                <span class="lang-txt"><b>الدارجة</b><em>מרוקאית</em></span>
+              </button>
+              <button type="button" class="lang-btn" data-lang="it" role="radio" aria-checked="false">
+                <span class="lang-flag">🇮🇹</span>
+                <span class="lang-txt"><b>Italiano</b><em>איטלקית</em></span>
+              </button>
+              <button type="button" class="lang-btn" data-lang="pt" role="radio" aria-checked="false">
+                <span class="lang-flag">🇵🇹</span>
+                <span class="lang-txt"><b>Português</b><em>פורטוגזית</em></span>
+              </button>
+              <button type="button" class="lang-btn" data-lang="de" role="radio" aria-checked="false">
+                <span class="lang-flag">🇩🇪</span>
+                <span class="lang-txt"><b>Deutsch</b><em>גרמנית</em></span>
+              </button>
+            </div>
+            <input type="hidden" id="f-lang" value="en" />
           </div>
           <div class="field full">
             <label>העדפה למנחה <span class="label-optional">· אופציונלי</span></label>
@@ -1349,8 +1415,8 @@ const PLANS = {
       unit: 'לשולחן',
       was: '',
       bullets: [
-        '10–15 דקות שיחה באנגלית לכל השולחן',
-        'מנחה דובר אנגלית ילידית',
+        '10–15 דקות שיחה בשפה הנבחרת לכל השולחן',
+        'מנחה דובר שפת אם (אנגלית, ספרדית, צרפתית, רוסית ועוד)',
         'אפשר להמשיך ל־Full במחיר הפרש',
         'בלי הרשמה · קוד הזמנה במייל'
       ]
