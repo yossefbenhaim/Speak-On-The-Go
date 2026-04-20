@@ -1,0 +1,1752 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Speak on the Way — תשלום והזמנה</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<script>
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "variant": "diner",
+  "lang": "he"
+}/*EDITMODE-END*/;
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Heebo', system-ui, sans-serif;
+    background: var(--bg); color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  img { max-width: 100%; display: block; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* =========== VARIANTS =========== */
+  body[data-variant="diner"] {
+    --bg: #F5EFE2; --bg-2: #EDE4CF; --paper: #FFFBF0;
+    --fg: #141210; --fg-2: #3B3530;
+    --accent: #D6341E; --accent-ink: #FFFBF0;
+    --accent-2: #1F4A2E; --accent-3: #E8A93A;
+    --rule: #141210;
+    --shadow: 0 2px 0 #141210;
+    --display-font: 'Archivo Black', 'Heebo', sans-serif;
+    --display-font-he: 'Heebo', sans-serif;
+    --body-font: 'Heebo', system-ui, sans-serif;
+    --mono-font: 'DM Mono', monospace;
+    --radius: 2px;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.05  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  }
+  body[data-variant="passport"] {
+    --bg: #EFE8DA; --bg-2: #E4DAC4; --paper: #F7F1E1;
+    --fg: #1A2238; --fg-2: #4A4E66;
+    --accent: #1A2238; --accent-ink: #F7F1E1;
+    --accent-2: #8C2D19; --accent-3: #B88A3E;
+    --rule: #1A2238;
+    --shadow: none;
+    --display-font: 'Instrument Serif', serif;
+    --display-font-he: 'Frank Ruhl Libre', serif;
+    --body-font: 'Heebo', system-ui, sans-serif;
+    --mono-font: 'DM Mono', monospace;
+    --radius: 4px;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.13  0 0 0 0 0.22  0 0 0 0.28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+  }
+  body[data-variant="latenight"] {
+    --bg: #14110E; --bg-2: #1E1A15; --paper: #201C16;
+    --fg: #F3E9D3; --fg-2: #BFB39A;
+    --accent: #FF6B3D; --accent-ink: #14110E;
+    --accent-2: #66E0C6; --accent-3: #F3D06B;
+    --rule: #F3E9D3;
+    --shadow: 0 0 0 1px rgba(243,233,211,0.15);
+    --display-font: 'Space Grotesk', sans-serif;
+    --display-font-he: 'Heebo', sans-serif;
+    --body-font: 'Heebo', system-ui, sans-serif;
+    --mono-font: 'DM Mono', monospace;
+    --radius: 14px;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.91  0 0 0 0 0.82  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  }
+
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.7;
+    mix-blend-mode: multiply;
+    z-index: 1000;
+  }
+  body[data-variant="latenight"]::before { mix-blend-mode: screen; opacity: 0.4; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+  .wrap-narrow { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+
+  .display {
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+
+  /* =========== NAV =========== */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+  body[data-variant="latenight"] .nav { border-bottom-color: rgba(243,233,211,0.18); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    max-width: 1240px; margin: 0 auto; gap: 18px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--display-font-he);
+    font-weight: 900; font-size: 20px;
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-ink);
+    border-radius: var(--radius);
+    font-family: var(--display-font);
+    font-weight: 900; font-size: 16px;
+    transform: rotate(-4deg);
+  }
+  body[data-variant="passport"] .brand-mark { border-radius: 50%; transform: none; border: 2px solid var(--accent); background: transparent; color: var(--accent); }
+  body[data-variant="latenight"] .brand-mark { border-radius: 10px; transform: none; box-shadow: 0 0 20px rgba(255,107,61,0.5); }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+  .nav-links a { opacity: 0.8; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .lang-toggle {
+    font-family: var(--mono-font); font-size: 11px;
+    padding: 6px 10px; border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* =========== BUTTONS =========== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 700; font-size: 15px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 120ms ease;
+  }
+  .btn:hover { transform: translate(-1px, -1px); }
+  .btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--rule); box-shadow: none; }
+  .btn-block { width: 100%; justify-content: center; font-size: 16px; padding: 16px 22px; }
+  .btn .arrow { font-family: var(--mono-font); font-size: 18px; line-height: 1; }
+  [dir="rtl"] .btn .arrow { transform: scaleX(-1); }
+
+  /* =========== PAGE HEADER =========== */
+  .page-hdr { padding: 60px 0 40px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono-font); font-size: 12px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid var(--rule); border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .page-title { font-size: clamp(44px, 6vw, 78px); line-height: 0.95; margin: 0 0 20px; max-width: 20ch; }
+  .page-title em {
+    font-style: italic; color: var(--accent);
+    font-family: 'Instrument Serif', var(--display-font-he);
+    font-weight: 400;
+  }
+  body[data-variant="diner"] .page-title em { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .page-sub { font-size: 17px; line-height: 1.55; max-width: 58ch; color: var(--fg-2); margin: 0; }
+
+  /* =========== BILLING TOGGLE =========== */
+  .billing-toggle {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    margin-top: 26px;
+  }
+  body[data-variant="latenight"] .billing-toggle { background: var(--bg-2); border-color: rgba(243,233,211,0.2); }
+  .billing-toggle button {
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg);
+    transition: all 150ms;
+  }
+  .billing-toggle button[aria-pressed="true"] {
+    background: var(--accent); color: var(--accent-ink);
+  }
+  .billing-toggle .badge {
+    display: inline-block;
+    margin-inline-start: 6px;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--accent-3);
+    color: var(--fg);
+    letter-spacing: 0.08em;
+  }
+
+  /* =========== PRICING GRID =========== */
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+    margin-top: 42px;
+  }
+  body[data-variant="latenight"] .pricing { background: var(--bg-2); border-color: rgba(243,233,211,0.18); }
+  @media (max-width: 1040px) { .pricing { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .pricing { grid-template-columns: 1fr; } }
+
+  .plan {
+    padding: 30px 26px 28px;
+    border-inline-end: 1px solid var(--rule);
+    position: relative;
+    display: flex; flex-direction: column;
+    min-height: 520px;
+    transition: background 180ms ease;
+  }
+  body[data-variant="latenight"] .plan { border-color: rgba(243,233,211,0.12); }
+  .plan:last-child { border-inline-end: none; }
+  @media (max-width: 1040px) {
+    .plan:nth-child(2n) { border-inline-end: none; }
+    .plan:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+    body[data-variant="latenight"] .plan:nth-child(-n+2) { border-bottom-color: rgba(243,233,211,0.12); }
+  }
+  @media (max-width: 620px) {
+    .plan { border-inline-end: none !important; border-bottom: 1px solid var(--rule); min-height: auto; }
+    .plan:last-child { border-bottom: none; }
+    body[data-variant="latenight"] .plan { border-bottom-color: rgba(243,233,211,0.12) !important; }
+  }
+
+  .plan.featured {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .plan.featured .plan-bullets li { color: var(--accent-ink); }
+
+  .plan-ribbon {
+    position: absolute;
+    top: 14px; inset-inline-end: -22px;
+    background: var(--fg); color: var(--bg);
+    padding: 4px 26px;
+    font-family: var(--mono-font);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transform: rotate(32deg);
+  }
+
+  .plan-tag {
+    font-family: var(--mono-font);
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .plan.featured .plan-tag { color: var(--accent-ink); opacity: 0.8; }
+
+  .plan-name {
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+  }
+  .plan-desc {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--fg-2);
+    margin: 0 0 20px;
+    min-height: 2.8em;
+  }
+  .plan.featured .plan-desc { color: var(--accent-ink); opacity: 0.85; }
+
+  .plan-price {
+    display: flex; align-items: baseline; gap: 6px;
+    margin-bottom: 4px;
+  }
+  .plan-price .currency {
+    font-family: var(--mono-font);
+    font-size: 14px;
+    opacity: 0.7;
+  }
+  .plan-price .amt {
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .plan-price .unit {
+    font-size: 13px;
+    color: var(--fg-2);
+  }
+  .plan.featured .plan-price .unit { color: var(--accent-ink); opacity: 0.8; }
+
+  .plan-was {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--fg-2);
+    margin-bottom: 14px;
+    text-decoration: line-through;
+    min-height: 1em;
+  }
+  .plan.featured .plan-was { color: var(--accent-ink); opacity: 0.6; }
+
+  .plan-bullets {
+    list-style: none; padding: 0; margin: 14px 0 22px;
+    display: flex; flex-direction: column; gap: 10px;
+    font-size: 13.5px; line-height: 1.35;
+    flex: 1;
+  }
+  .plan-bullets li {
+    display: flex; gap: 8px;
+    align-items: baseline;
+  }
+  .plan-bullets li::before {
+    content: "✓";
+    font-family: var(--mono-font);
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .plan.featured .plan-bullets li::before { color: var(--accent-ink); }
+
+  .plan-cta {
+    width: 100%; justify-content: center;
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+  .plan.featured .plan-cta {
+    background: var(--accent-ink);
+    color: var(--accent);
+    box-shadow: none;
+  }
+
+  /* =========== COMPARE STRIP =========== */
+  .compare-strip {
+    margin-top: 22px;
+    padding: 18px 24px;
+    border: 1px dashed var(--rule);
+    border-radius: var(--radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono-font);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--fg-2);
+  }
+  body[data-variant="latenight"] .compare-strip { border-color: rgba(243,233,211,0.2); }
+  .compare-strip strong { font-family: var(--display-font-he); font-weight: 700; color: var(--fg); letter-spacing: 0; }
+
+  /* =========== CHECKOUT =========== */
+  .section { padding: 80px 0; }
+  .section.alt { background: var(--bg-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  body[data-variant="latenight"] .section.alt { border-color: rgba(243,233,211,0.12); }
+
+  .section-head {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 24px 30px;
+    margin-bottom: 40px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
+    align-items: end;
+  }
+  body[data-variant="latenight"] .section-head { border-color: rgba(243,233,211,0.18); }
+  .section-num {
+    font-family: var(--mono-font); font-size: 13px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); padding-top: 10px;
+  }
+  .section-title { font-size: clamp(32px, 4.2vw, 56px); line-height: 0.95; margin: 0; }
+  .section-sub { grid-column: 2; font-size: 16px; color: var(--fg-2); max-width: 58ch; line-height: 1.5; }
+  @media (max-width: 800px) {
+    .section-head { grid-template-columns: 1fr; gap: 12px; }
+    .section-sub { grid-column: 1; }
+  }
+
+  .checkout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+  }
+  body[data-variant="latenight"] .checkout { background: var(--bg-2); border-color: rgba(243,233,211,0.18); }
+  @media (max-width: 900px) { .checkout { grid-template-columns: 1fr; } }
+
+  .checkout-left { padding: 36px 34px; }
+  .checkout-right {
+    padding: 36px 34px;
+    background: var(--bg-2);
+    border-inline-start: 1px solid var(--rule);
+  }
+  body[data-variant="latenight"] .checkout-right { background: var(--bg); border-inline-start-color: rgba(243,233,211,0.12); }
+  @media (max-width: 900px) {
+    .checkout-right { border-inline-start: none; border-top: 1px solid var(--rule); }
+    body[data-variant="latenight"] .checkout-right { border-top-color: rgba(243,233,211,0.12); }
+  }
+
+  .checkout-step {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .checkout-left h3 {
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1;
+    margin: 0 0 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-family: var(--mono-font);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .field input, .field select, .field textarea {
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid var(--rule);
+    color: inherit;
+    font: inherit;
+    padding: 9px 2px;
+    font-size: 15px;
+    font-family: var(--body-font);
+  }
+  body[data-variant="latenight"] .field input,
+  body[data-variant="latenight"] .field select,
+  body[data-variant="latenight"] .field textarea { border-bottom-color: rgba(243,233,211,0.35); }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-bottom-color: var(--accent);
+  }
+  .field .hint { font-size: 11px; color: var(--fg-2); font-family: var(--mono-font); letter-spacing: 0.05em; }
+  .field select {
+    appearance: none; -webkit-appearance: none;
+    padding-inline-end: 34px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23141210' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M1 1.5 L6 6.5 L11 1.5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: left 8px center;
+    background-size: 12px 8px;
+    cursor: pointer;
+  }
+  [dir="rtl"] .field select { background-position: left 8px center; }
+  body[data-variant="latenight"] .field select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23F3E9D3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M1 1.5 L6 6.5 L11 1.5'/></svg>");
+  }
+  body[data-variant="passport"] .field select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231A2238' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M1 1.5 L6 6.5 L11 1.5'/></svg>");
+  }
+
+  .label-optional { opacity: 0.55; font-weight: 400; font-size: 12px; margin-inline-start: 4px; }
+  .host-picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .host-chip[data-host=""] { grid-column: 1 / -1; }
+  .host-chip {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: transparent;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-align: start;
+    font-family: inherit;
+    color: inherit;
+    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+  }
+  .host-chip:hover { border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+  .host-chip.is-active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  body[data-variant="latenight"] .host-chip.is-active {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .host-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: var(--tint, var(--accent));
+    flex-shrink: 0;
+  }
+  .host-avatar--any {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px dashed var(--accent);
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .host-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .host-name { font-weight: 600; font-size: 14px; line-height: 1.1; }
+  .host-sub { font-size: 11px; opacity: 0.6; letter-spacing: 0.02em; }
+
+  .qty {
+    display: inline-flex; align-items: center;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .qty button {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 18px;
+  }
+  .qty button:hover { background: var(--accent); color: var(--accent-ink); }
+  .qty input {
+    width: 50px;
+    text-align: center;
+    border: 0;
+    background: transparent;
+    font-family: var(--display-font-he);
+    font-weight: 800;
+    font-size: 18px;
+    color: inherit;
+    -moz-appearance: textfield;
+  }
+  .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  /* =========== SUMMARY =========== */
+  .checkout-right h3 {
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 22px;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  body[data-variant="latenight"] .checkout-right h3 { border-bottom-color: rgba(243,233,211,0.18); }
+
+  .summary-plan {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  body[data-variant="latenight"] .summary-plan { border-color: rgba(243,233,211,0.2); }
+  .summary-plan-name {
+    font-family: var(--display-font-he);
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.1;
+  }
+  .summary-plan-desc { font-size: 12px; color: var(--fg-2); margin-top: 4px; font-family: var(--mono-font); letter-spacing: 0.05em; }
+  .summary-plan-price {
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .summary-row {
+    display: flex; justify-content: space-between;
+    padding: 10px 0;
+    font-family: var(--mono-font);
+    font-size: 13px;
+    color: var(--fg-2);
+  }
+  .summary-row.total {
+    border-top: 2px solid var(--rule);
+    margin-top: 8px;
+    padding-top: 16px;
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--fg);
+    letter-spacing: -0.02em;
+  }
+  .summary-row.total span:last-child { font-size: 28px; }
+
+  .coupon-row { display: flex; gap: 8px; margin: 14px 0 4px; }
+  .coupon-row input {
+    flex: 1;
+    background: transparent;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font: inherit;
+    color: inherit;
+    font-size: 13px;
+    font-family: var(--mono-font);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  body[data-variant="latenight"] .coupon-row input { border-color: rgba(243,233,211,0.35); }
+  .coupon-row button {
+    padding: 0 16px;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .coupon-row button:hover { background: var(--fg); color: var(--bg); }
+  .coupon-msg {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent-2);
+    margin-top: 4px;
+    min-height: 1.2em;
+  }
+  body[data-variant="diner"] .coupon-msg { color: #1F4A2E; }
+  body[data-variant="latenight"] .coupon-msg { color: var(--accent-2); }
+
+  /* =========== PAYMENT METHOD =========== */
+  .pay-methods {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 22px 0 18px;
+  }
+  .pay-method {
+    padding: 14px 16px;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer;
+    transition: all 150ms;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  body[data-variant="latenight"] .pay-method { border-color: rgba(243,233,211,0.3); }
+  .pay-method:hover { border-color: var(--accent); }
+  .pay-method[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  .pay-method-logo {
+    width: 46px; height: 26px;
+    display: grid; place-items: center;
+    border-radius: 3px;
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .logo-paypal {
+    background: #FFC439;
+    color: #003087;
+  }
+  .logo-paypal-pp { font-style: italic; letter-spacing: -0.06em; }
+  .logo-card {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .pay-method[aria-pressed="true"] .logo-card {
+    background: var(--accent-ink);
+    color: var(--accent);
+  }
+
+  .pay-panel {
+    padding: 16px;
+    border: 1px dashed var(--rule);
+    border-radius: var(--radius);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--fg-2);
+  }
+  body[data-variant="latenight"] .pay-panel { border-color: rgba(243,233,211,0.3); }
+  .pay-panel-title {
+    font-family: var(--display-font-he);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--fg);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .pay-paypal-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%;
+    padding: 14px;
+    background: #FFC439;
+    color: #003087;
+    border-radius: 30px;
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 16px;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    margin-top: 12px;
+    transition: background 150ms;
+  }
+  .pay-paypal-btn:hover { background: #FFB800; }
+  .pay-paypal-btn .pp-logo {
+    font-size: 18px; letter-spacing: -0.04em;
+  }
+  .pay-paypal-btn .pp-blue { color: #003087; }
+  .pay-paypal-btn .pp-skyblue { color: #009CDE; }
+
+  .pay-cards-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-top: 12px;
+  }
+
+  .trust {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    display: grid; gap: 10px;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--fg-2);
+    text-transform: uppercase;
+  }
+  body[data-variant="latenight"] .trust { border-top-color: rgba(243,233,211,0.18); }
+  .trust-row { display: flex; align-items: center; gap: 10px; }
+  .trust-row::before {
+    content: "✓";
+    color: var(--accent);
+    font-weight: 900;
+    font-family: var(--display-font);
+  }
+
+  /* =========== TRUST STRIP =========== */
+  .trust-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+    margin-top: 32px;
+  }
+  body[data-variant="latenight"] .trust-strip { background: var(--bg-2); border-color: rgba(243,233,211,0.18); }
+  @media (max-width: 800px) { .trust-strip { grid-template-columns: 1fr 1fr; } }
+  .trust-cell {
+    padding: 22px 20px;
+    border-inline-end: 1px solid var(--rule);
+  }
+  body[data-variant="latenight"] .trust-cell { border-color: rgba(243,233,211,0.12); }
+  .trust-cell:last-child { border-inline-end: none; }
+  @media (max-width: 800px) {
+    .trust-cell:nth-child(2n) { border-inline-end: none; }
+    .trust-cell:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+    body[data-variant="latenight"] .trust-cell:nth-child(-n+2) { border-bottom-color: rgba(243,233,211,0.12); }
+  }
+  .trust-cell-ico {
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .trust-cell h4 {
+    font-family: var(--display-font-he);
+    font-weight: 800;
+    font-size: 16px;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .trust-cell p { margin: 0; font-size: 13px; color: var(--fg-2); line-height: 1.4; }
+
+  /* =========== FAQ MINI =========== */
+  .faq-mini { display: grid; gap: 12px; }
+  .faq-mini details {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 0;
+    background: var(--paper);
+  }
+  body[data-variant="latenight"] .faq-mini details { background: var(--bg-2); border-color: rgba(243,233,211,0.18); }
+  .faq-mini summary {
+    padding: 18px 22px;
+    font-family: var(--display-font-he);
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    letter-spacing: -0.01em;
+  }
+  .faq-mini summary::-webkit-details-marker { display: none; }
+  .faq-mini summary::after {
+    content: "+";
+    font-family: var(--mono-font);
+    font-size: 18px;
+    width: 24px; height: 24px;
+    display: grid; place-items: center;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .faq-mini details[open] summary::after { content: "−"; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .faq-mini details p {
+    margin: 0;
+    padding: 0 22px 20px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+
+  /* =========== FOOTER =========== */
+  .footer {
+    padding: 40px 0 30px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  body[data-variant="latenight"] .footer { border-color: rgba(243,233,211,0.12); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .footer-links { display: flex; gap: 18px; font-family: var(--mono-font); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+
+  /* =========== MODAL =========== */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border: 2px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 38px 34px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  body[data-variant="latenight"] .modal { background: var(--bg-2); border-color: rgba(243,233,211,0.25); }
+  .modal-stamp {
+    display: inline-block;
+    font-family: var(--display-font);
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 6px 14px;
+    transform: rotate(-6deg);
+    margin-bottom: 20px;
+    letter-spacing: 0.06em;
+  }
+  .modal h3 {
+    font-family: var(--display-font-he);
+    font-weight: 900;
+    font-size: 28px;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .modal p { font-size: 15px; line-height: 1.5; color: var(--fg-2); margin: 0 0 22px; }
+  .modal-code {
+    font-family: var(--mono-font);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    background: var(--bg-2);
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    display: inline-block;
+    margin-bottom: 22px;
+    border: 1px dashed var(--rule);
+  }
+  body[data-variant="latenight"] .modal-code { background: var(--bg); border-color: rgba(243,233,211,0.3); }
+
+  /* =========== TWEAKS PANEL =========== */
+  .tweaks-panel {
+    position: fixed; bottom: 24px; inset-inline-end: 24px;
+    z-index: 100;
+    background: var(--paper);
+    border: 1.5px solid var(--rule);
+    border-radius: 12px;
+    padding: 16px 18px;
+    min-width: 260px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: none;
+  }
+  body[data-variant="latenight"] .tweaks-panel { background: var(--bg-2); }
+  .tweaks-panel.open { display: block; }
+  .tweaks-title {
+    font-family: var(--display-font-he);
+    font-weight: 800;
+    font-size: 15px;
+    margin: 0 0 12px;
+    display: flex; justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tweaks-group { margin-bottom: 14px; }
+  .tweaks-group:last-child { margin-bottom: 0; }
+  .tweaks-label {
+    font-family: var(--mono-font); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    opacity: 0.6; margin-bottom: 7px; display: block;
+  }
+  .tweaks-options { display: grid; gap: 6px; grid-template-columns: 1fr 1fr 1fr; }
+  .tweaks-options button {
+    padding: 7px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--fg);
+  }
+  .tweaks-options button[aria-pressed="true"] {
+    background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+  }
+  .tweaks-close { background: none; border: 0; font-size: 18px; cursor: pointer; line-height: 1; }
+
+  /* =========== UTIL =========== */
+  .hidden { display: none !important; }
+
+  /* =========== MOBILE =========== */
+  @media (max-width: 900px) {
+    .wrap, .wrap-narrow { padding: 0 18px; }
+    .section { padding: 50px 0; }
+    .nav-inner { padding: 10px 16px; gap: 10px; }
+    .brand { font-size: 16px; }
+    .brand-mark { width: 28px; height: 28px; font-size: 13px; }
+    .nav-links { display: none; }
+    .lang-toggle { padding: 5px 8px; font-size: 10px; }
+    .nav-right .btn { padding: 8px 12px; font-size: 12px; }
+    .page-hdr { padding: 32px 0 24px; }
+    .kicker { font-size: 10px; padding: 5px 10px; margin-bottom: 14px; }
+    .page-title { font-size: clamp(32px, 9vw, 44px); }
+    .page-sub { font-size: 15px; }
+    .billing-toggle button { padding: 7px 14px; font-size: 10px; }
+    .pricing { margin-top: 28px; }
+    .plan { padding: 24px 20px; }
+    .plan-name { font-size: 22px; }
+    .plan-price .amt { font-size: 44px; }
+    .plan-bullets { font-size: 13px; }
+    .compare-strip { font-size: 11px; padding: 14px 18px; }
+    .checkout-left, .checkout-right { padding: 26px 22px; }
+    .checkout-left h3 { font-size: 22px; }
+    .trust-strip { margin-top: 22px; }
+    .trust-cell { padding: 18px 16px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .tweaks-panel {
+      bottom: 0; inset-inline-end: 0; inset-inline-start: 0;
+      border-radius: 14px 14px 0 0;
+      width: 100%; min-width: 0;
+    }
+  }
+</style>
+</head>
+<body data-variant="diner" data-lang="he">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">S</span>
+      <span>Speak On The Go</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#how">איך זה עובד</a>
+      <a href="index.html#hosts">המנחים</a>
+      <a href="pricing.html" style="color: var(--accent); font-weight: 700;">תשלום</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <button class="lang-toggle" id="langToggle">EN</button>
+      <a href="#checkout" class="btn" style="padding: 10px 16px; font-size: 13px;">
+        הזמינו עכשיו
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-hdr">
+  <div class="wrap">
+    <span class="kicker">
+      <span class="kicker-dot"></span>
+      <span>מסלולים ותשלום · PayPal · מאובטח</span>
+    </span>
+    <h1 class="page-title display">
+      בחרו מסלול. שלמו פעם <em>אחת</em>. בואו לאכול.
+    </h1>
+    <p class="page-sub">
+      כל המסלולים כוללים מע"מ, חוויה בבית קפה שותף, ומנחה דובר אנגלית ילידית. בלי הרשמה, בלי חברות, בלי אותיות קטנות.
+    </p>
+
+    <div class="billing-toggle" role="tablist" aria-label="סוג חיוב">
+      <button aria-pressed="true" data-billing="once">חד-פעמי</button>
+      <button aria-pressed="false" data-billing="sub">מנוי חודשי <span class="badge">-15%</span></button>
+      <button aria-pressed="false" data-billing="venue">למסעדה (B2B)</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="wrap">
+    <div class="pricing" id="pricingGrid">
+      <!-- rendered by JS -->
+    </div>
+
+    <div class="compare-strip">
+      <span>כל המסלולים כוללים <strong>מע"מ</strong>, <strong>ביטול חינם עד 24 שעות לפני</strong>, ו<strong>החזר כספי מלא</strong> אם לא אהבתם.</span>
+      <a href="#faq" style="font-weight: 700; color: var(--accent);">עוד שאלות?</a>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="section alt" id="checkout">
+  <div class="wrap">
+    <header class="section-head">
+      <div class="section-num">02 / CHECKOUT</div>
+      <h2 class="section-title display">ההזמנה שלך. בלי סלים, בלי הרשמות.</h2>
+      <p class="section-sub">ממלאים פרטים, בוחרים אופן תשלום, זהו. קוד ההזמנה מגיע במייל ובווטסאפ מיד אחרי האישור.</p>
+    </header>
+
+    <div class="checkout">
+      <!-- LEFT: form -->
+      <div class="checkout-left">
+        <div class="checkout-step">שלב 1 / 2 · פרטים</div>
+        <h3>איפה ומתי?</h3>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>שם מלא</label>
+            <input type="text" id="f-name" placeholder="דנה כהן" />
+          </div>
+          <div class="field">
+            <label>טלפון</label>
+            <input type="tel" id="f-phone" placeholder="050-xxx-xxxx" />
+            <span class="hint">נשלח עדכון בווטסאפ</span>
+          </div>
+          <div class="field full">
+            <label>אימייל</label>
+            <input type="email" id="f-email" placeholder="dana@example.com" />
+          </div>
+          <div class="field">
+            <label>בית קפה / מסעדה / מקום</label>
+            <input type="text" id="f-venue" placeholder="למשל — Greg אבן גבירול, או 'בבית שלי'" />
+          </div>
+          <div class="field">
+            <label>תאריך</label>
+            <input type="date" id="f-date" />
+          </div>
+          <div class="field">
+            <label>שעה מועדפת</label>
+            <select id="f-time">
+              <option>08:30</option><option>09:30</option>
+              <option>10:30</option><option>11:30</option>
+              <option>12:30</option><option>13:30</option>
+              <option>17:00</option><option>18:30</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>מספר אנשים בשולחן</label>
+            <div class="qty">
+              <button type="button" id="qty-minus" aria-label="הפחת">−</button>
+              <input type="number" id="f-qty" value="2" min="1" max="12" />
+              <button type="button" id="qty-plus" aria-label="הוסף">+</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label>העדפה למנחה <span class="label-optional">· אופציונלי</span></label>
+            <div class="host-picker" id="host-picker" role="radiogroup" aria-label="בחירת מנחה">
+              <button type="button" class="host-chip is-active" data-host="" role="radio" aria-checked="true">
+                <span class="host-avatar host-avatar--any">✦</span>
+                <span class="host-meta">
+                  <span class="host-name">תפתיעו אותי</span>
+                  <span class="host-sub">אין העדפה</span>
+                </span>
+              </button>
+              <button type="button" class="host-chip" data-host="Emily · Canada" role="radio" aria-checked="false">
+                <span class="host-avatar" style="--tint:#C97A5A">EM</span>
+                <span class="host-meta">
+                  <span class="host-name">Emily</span>
+                  <span class="host-sub">Canada</span>
+                </span>
+              </button>
+              <button type="button" class="host-chip" data-host="Liam · Ireland" role="radio" aria-checked="false">
+                <span class="host-avatar" style="--tint:#5F8A4E">LI</span>
+                <span class="host-meta">
+                  <span class="host-name">Liam</span>
+                  <span class="host-sub">Ireland</span>
+                </span>
+              </button>
+              <button type="button" class="host-chip" data-host="Maya · Australia" role="radio" aria-checked="false">
+                <span class="host-avatar" style="--tint:#D4A24C">MA</span>
+                <span class="host-meta">
+                  <span class="host-name">Maya</span>
+                  <span class="host-sub">Australia</span>
+                </span>
+              </button>
+              <button type="button" class="host-chip" data-host="Theo · New Zealand" role="radio" aria-checked="false">
+                <span class="host-avatar" style="--tint:#3F5F7A">TH</span>
+                <span class="host-meta">
+                  <span class="host-name">Theo</span>
+                  <span class="host-sub">New Zealand</span>
+                </span>
+              </button>
+            </div>
+            <input type="hidden" id="f-host" value="" />
+          </div>
+          <div class="field full">
+            <label>הערות לשולחן (אלרגיות, חגיגה, וכו')</label>
+            <textarea id="f-notes" rows="2" placeholder="יום הולדת 40 של אמא"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: summary + pay -->
+      <div class="checkout-right">
+        <h3>סיכום הזמנה</h3>
+
+        <div class="summary-plan">
+          <div>
+            <div class="summary-plan-name" id="sum-name">Taste</div>
+            <div class="summary-plan-desc" id="sum-desc">10–15 דק׳ · שיחה קלילה</div>
+          </div>
+          <div class="summary-plan-price" id="sum-unit">₪55</div>
+        </div>
+
+        <div class="summary-row">
+          <span>כמות</span>
+          <span id="sum-qty">2 אנשים</span>
+        </div>
+        <div class="summary-row">
+          <span>סה"כ לפני הנחה</span>
+          <span id="sum-subtotal">₪110</span>
+        </div>
+        <div class="summary-row" id="sum-discount-row" style="display:none;">
+          <span>הנחת קופון</span>
+          <span id="sum-discount" style="color: var(--accent);">-₪0</span>
+        </div>
+
+        <div class="coupon-row">
+          <input type="text" id="coupon" placeholder="קוד קופון" />
+          <button id="couponBtn">החל</button>
+        </div>
+        <div class="coupon-msg" id="couponMsg"></div>
+
+        <div class="summary-row total">
+          <span>לתשלום</span>
+          <span id="sum-total">₪110</span>
+        </div>
+
+        <!-- Payment methods -->
+        <div class="pay-methods" role="tablist" aria-label="אופן תשלום">
+          <button class="pay-method" data-pay="paypal" aria-pressed="true">
+            <span class="pay-method-logo logo-paypal"><em class="logo-paypal-pp">PP</em></span>
+            PayPal
+          </button>
+          <button class="pay-method" data-pay="card" aria-pressed="false">
+            <span class="pay-method-logo logo-card">CC</span>
+            כרטיס אשראי
+          </button>
+        </div>
+
+        <!-- PayPal panel -->
+        <div class="pay-panel" id="pay-paypal">
+          <div class="pay-panel-title">תשלום מאובטח דרך PayPal</div>
+          <p style="margin: 0 0 6px;">הועברו ל־PayPal לסיום התשלום. אפשר לשלם דרך חשבון PayPal או ישירות בכרטיס אשראי — בלי להירשם.</p>
+          <button class="pay-paypal-btn" id="paypalBtn">
+            <span class="pp-logo">
+              <span class="pp-blue">Pay</span><span class="pp-skyblue">Pal</span>
+            </span>
+            <span>— המשך לתשלום</span>
+          </button>
+        </div>
+
+        <!-- Card panel -->
+        <div class="pay-panel hidden" id="pay-card">
+          <div class="pay-panel-title">כרטיס אשראי — מעובד דרך PayPal</div>
+          <div class="form-grid">
+            <div class="field full">
+              <label>מספר כרטיס</label>
+              <input type="text" placeholder="4242 4242 4242 4242" />
+            </div>
+            <div class="field">
+              <label>תוקף</label>
+              <input type="text" placeholder="MM/YY" />
+            </div>
+            <div class="field">
+              <label>CVC</label>
+              <input type="text" placeholder="123" />
+            </div>
+          </div>
+          <button class="btn btn-block" id="cardBtn" style="margin-top: 14px;">
+            שלם <span id="cardAmt">₪110</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+
+        <div class="trust">
+          <div class="trust-row">תשלום מוצפן SSL · PayPal</div>
+          <div class="trust-row">חשבונית מס כחוק · פטור ממע"מ אם רלוונטי</div>
+          <div class="trust-row">ביטול והחזר מלא עד 24 שעות לפני</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- trust strip below -->
+    <div class="trust-strip">
+      <div class="trust-cell">
+        <div class="trust-cell-ico">⟲</div>
+        <h4>החזר מלא</h4>
+        <p>לא אהבת? כסף בחזרה. בלי שאלות.</p>
+      </div>
+      <div class="trust-cell">
+        <div class="trust-cell-ico">✕</div>
+        <h4>בלי מנוי</h4>
+        <p>רק תשלום חד-פעמי. בלי חיובים נסתרים.</p>
+      </div>
+      <div class="trust-cell">
+        <div class="trust-cell-ico">‡</div>
+        <h4>חשבונית מס</h4>
+        <p>יוצאת אוטומטית למייל אחרי התשלום.</p>
+      </div>
+      <div class="trust-cell">
+        <div class="trust-cell-ico">▲</div>
+        <h4>תמיכה 24/7</h4>
+        <p>ווטסאפ, מייל, טלפון. באמת.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap-narrow">
+    <header class="section-head">
+      <div class="section-num">03 / FAQ</div>
+      <h2 class="section-title display">שאלות על תשלום</h2>
+    </header>
+    <div class="faq-mini">
+      <details open>
+        <summary>איך בפועל עובד התשלום דרך PayPal?</summary>
+        <p>לוחצים על "המשך לתשלום". נפתח חלון של PayPal שבו אפשר להיכנס עם חשבון קיים או לשלם בכרטיס אשראי כאורח — בלי הרשמה. אחרי אישור אתם חוזרים לכאן עם קוד הזמנה.</p>
+      </details>
+      <details>
+        <summary>האם PayPal עובד בארץ? יש עמלות?</summary>
+        <p>כן, PayPal עובד בישראל. העמלה כלולה במחיר — מה שאתם רואים זה מה שאתם משלמים. לא מופיעות עמלות נוספות בחשבונית.</p>
+      </details>
+      <details>
+        <summary>אפשר לשלם בביט / כרטיס ישראלי?</summary>
+        <p>כרטיס ישראלי כן — דרך PayPal Guest Checkout. ביט עדיין לא — אנחנו עובדים על זה. בינתיים ויזה / מאסטרכארד / אמקס עובדים ללא בעיה.</p>
+      </details>
+      <details>
+        <summary>מה קורה אם המנחה לא מתאים?</summary>
+        <p>אתם יכולים לעצור בכל רגע — והתשלום מוחזר מלא. זה אפילו לא ויכוח; אם לא התחברתם, כסף בחזרה תוך יום עבודה.</p>
+      </details>
+      <details>
+        <summary>יש אפשרות לקנות גיפט קארד?</summary>
+        <p>בקרוב. בינתיים, אפשר להזמין ולהעביר את קוד ההזמנה למתנה — הוא תקף שנה שלמה.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>Speak on the Way · תל אביב · 2026</div>
+      <div class="footer-links">
+        <a href="index.html">חזרה לעמוד הראשי</a>
+        <a href="#">פרטיות</a>
+        <a href="#">תנאי שימוש</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-backdrop" id="successModal">
+  <div class="modal">
+    <div class="modal-stamp">PAID ✓</div>
+    <h3>שולם! תהנו מהקפה.</h3>
+    <p>קוד ההזמנה נשלח אלייך למייל ולווטסאפ. הצוות בבית הקפה ידע לחכות לך.</p>
+    <div class="modal-code" id="orderCode">SOTW-——————</div>
+    <button class="btn btn-block" id="modalClose">סגור</button>
+  </div>
+</div>
+
+<!-- TWEAKS PANEL -->
+<div class="tweaks-panel" id="tweaksPanel">
+  <div class="tweaks-title">
+    <span>Tweaks</span>
+    <button class="tweaks-close" id="tweaksClose" aria-label="Close">×</button>
+  </div>
+  <div class="tweaks-group">
+    <span class="tweaks-label">Style</span>
+    <div class="tweaks-options" data-tweak="variant">
+      <button data-value="diner">Diner</button>
+      <button data-value="passport">Passport</button>
+      <button data-value="latenight">Late Night</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const PLANS = {
+  once: [
+    {
+      id: 'taste',
+      tag: 'הכי פופולרי להתחלה',
+      name: 'Taste',
+      desc: 'סשן קצר של 10–15 דקות לשולחן — המבוא המושלם',
+      priceLabel: '₪55',
+      priceValue: 55,
+      unit: 'לשולחן',
+      was: '',
+      bullets: [
+        '10–15 דקות שיחה באנגלית לכל השולחן',
+        'מנחה דובר אנגלית ילידית',
+        'אפשר להמשיך ל־Full במחיר הפרש',
+        'בלי הרשמה · קוד הזמנה במייל'
+      ]
+    },
+    {
+      id: 'full',
+      tag: 'החוויה המלאה',
+      name: 'Full',
+      desc: '30 דקות של שיחה, משחקים וסיפורים — הכי מבוקש',
+      priceLabel: '₪110',
+      priceValue: 110,
+      unit: 'לשולחן',
+      was: '',
+      bullets: [
+        '30 דקות שיחה מלאה',
+        'מנחה לפי בחירתך',
+        'משחק קצר שמותאם לשולחן',
+        'תיעוד דיגיטלי של השיחה (אם רוצים)',
+        'תעודת "New York Level" מתנה'
+      ],
+      featured: true,
+      ribbon: 'BEST'
+    },
+    {
+      id: 'series',
+      tag: 'חוזרים יותר מפעם אחת',
+      name: 'Series',
+      desc: '4 מפגשים ב־60 יום · בכל מקום — קפה, פארק, חוף',
+      priceLabel: '₪380',
+      priceValue: 380,
+      unit: 'לשולחן · חוסך ₪60',
+      was: '₪440',
+      bullets: [
+        '4 סשנים של Full לבחירה',
+        'תקף 60 יום מהקנייה',
+        'כל מנחה · בכל מקום',
+        'ניתן להעביר או לחלק',
+        'עדיפות בשיבוץ'
+      ]
+    },
+    {
+      id: 'private',
+      tag: 'אירוע פרטי',
+      name: 'Private',
+      desc: 'סשן פרטי בכל מקום — יום הולדת, פיקניק, גיבוש',
+      priceLabel: '₪680',
+      priceValue: 680,
+      unit: 'עד 8 אנשים · 60 דק׳',
+      was: '',
+      bullets: [
+        '60 דקות · קבוצה קטנה',
+        'מנחה בלעדי לאירוע',
+        'התאמה למטרה (גיבוש / יום הולדת / חתונה)',
+        'בבית קפה, פארק, בית או חוף',
+        'קל לשלם בשיתוף'
+      ]
+    }
+  ],
+  sub: [
+    {
+      id: 'sub-solo',
+      tag: 'שומרים על הקצב',
+      name: 'Solo Monthly',
+      desc: '2 סשני Full בחודש · אוטומטית',
+      priceLabel: '₪165',
+      priceValue: 165,
+      unit: 'לחודש · ביטול בכל עת',
+      was: '₪220',
+      bullets: [
+        '2 סשנים של Full כל חודש',
+        'כל מנחה · בכל מקום',
+        'אפשר להקפיא לחודש',
+        'ביטול חינם בכל רגע'
+      ]
+    },
+    {
+      id: 'sub-pair',
+      tag: 'לזוגות וחברים',
+      name: 'Pair Monthly',
+      desc: '4 סשני Full לשניים · כל חודש',
+      priceLabel: '₪280',
+      priceValue: 280,
+      unit: 'לחודש · חסכון של ₪160',
+      was: '₪440',
+      bullets: [
+        '4 סשנים לשני אנשים',
+        'העדפה מובטחת באותו מקום',
+        'אפשר לפצל עם מישהו',
+        'ביטול חינם'
+      ],
+      featured: true,
+      ribbon: 'SAVE'
+    },
+    {
+      id: 'sub-crew',
+      tag: 'לחברה / משרד',
+      name: 'Crew',
+      desc: '12 סשנים לקבוצה · אידיאלי לפוסט-סטנדאפ',
+      priceLabel: '₪720',
+      priceValue: 720,
+      unit: 'לחודש · חשבונית חברה',
+      was: '₪960',
+      bullets: [
+        '12 סשנים לשימוש הצוות',
+        'דשבורד מעקב לחברה',
+        'חשבונית מס עם ניכוי במקור',
+        'התאמה אישית למטרות החברה'
+      ]
+    },
+    {
+      id: 'sub-flex',
+      tag: 'כשרוצים, לא מתחייבים',
+      name: 'Flex',
+      desc: 'נרכש כחבילת נקודות · ללא חיוב חודשי',
+      priceLabel: '₪95',
+      priceValue: 95,
+      unit: 'לנקודה · 1 נק׳ = Full',
+      was: '',
+      bullets: [
+        'בלי חיוב חודשי אוטומטי',
+        'קונים נקודות, משתמשים כשרוצים',
+        'תוקף 6 חודשים',
+        'נתן להעביר לחבר'
+      ]
+    }
+  ],
+  venue: [
+    {
+      id: 'venue-pilot',
+      tag: 'פיילוט',
+      name: 'Pilot · 2 Days',
+      desc: '2 ימי בדיקה בלי התחייבות — ניסוי לפני החלטה',
+      priceLabel: '₪0',
+      priceValue: 0,
+      unit: 'חינם · הגשת בקשה',
+      was: '',
+      bullets: [
+        '2 ימי פעילות מלאים במקום שלכם',
+        'הדרכת צוות (15 דק׳)',
+        'מנחה אחד · 4 שעות ליום',
+        'דוח ביצועים בסוף',
+        'בלי התחייבות'
+      ]
+    },
+    {
+      id: 'venue-core',
+      tag: 'המסלול הכי נבחר',
+      name: 'Venue Core',
+      desc: 'תכנית חודשית · מנחה קבוע · הכנסה נוספת',
+      priceLabel: '₪1,850',
+      priceValue: 1850,
+      unit: 'לחודש · 80 סשנים כלולים',
+      was: '',
+      bullets: [
+        'מנחה קבוע בשעות זהב',
+        'עד 80 סשנים בחודש',
+        'חלוקת הכנסות נוספת 60/40',
+        'שיווק משותף בסושיאל',
+        'דשבורד בזמן אמת'
+      ],
+      featured: true,
+      ribbon: 'B2B'
+    },
+    {
+      id: 'venue-plus',
+      tag: 'למסעדות עם נפח גבוה',
+      name: 'Venue Plus',
+      desc: 'מספר מנחים · רישות לאירועים · עדיפות',
+      priceLabel: '₪3,400',
+      priceValue: 3400,
+      unit: 'לחודש · בלתי מוגבל',
+      was: '',
+      bullets: [
+        'מנחים מרובים במקביל',
+        'סשנים ללא הגבלה',
+        'חלוקת הכנסות 70/30',
+        'אפשרות אירועי ערב',
+        'מנהל תיקים ייעודי'
+      ]
+    },
+    {
+      id: 'venue-chain',
+      tag: 'רשתות',
+      name: 'Chain',
+      desc: 'מסלול חברות · להתקשר',
+      priceLabel: 'צרו קשר',
+      priceValue: null,
+      unit: 'מותאם לרשת',
+      was: '',
+      bullets: [
+        'הטמעה בכל הסניפים',
+        'הכשרת צוות מרכזית',
+        'מערכת דוחות ברמת הרשת',
+        'מיתוג משותף',
+        'תמיכה VIP'
+      ]
+    }
+  ]
+};
+
+let state = {
+  billing: 'once',
+  selected: 'full',
+  qty: 2,
+  payMethod: 'paypal',
+  coupon: null,
+  discount: 0
+};
+
+// ==================== RENDER PRICING ====================
+function renderPricing() {
+  const grid = document.getElementById('pricingGrid');
+  const plans = PLANS[state.billing];
+  grid.innerHTML = plans.map(p => `
+    <article class="plan ${p.featured ? 'featured' : ''}" data-plan="${p.id}">
+      ${p.ribbon ? `<span class="plan-ribbon">${p.ribbon}</span>` : ''}
+      <div class="plan-tag">${p.tag}</div>
+      <h3 class="plan-name">${p.name}</h3>
+      <p class="plan-desc">${p.desc}</p>
+      <div class="plan-price">
+        <span class="amt">${p.priceLabel}</span>
+        <span class="unit">${p.unit}</span>
+      </div>
+      <div class="plan-was">${p.was || ''}</div>
+      <ul class="plan-bullets">
+        ${p.bullets.map(b => `<li>${b}</li>`).join('')}
+      </ul>
+      <button class="btn plan-cta" data-plan-cta="${p.id}">
+        ${p.priceValue === null ? 'שלחו לי הצעה' : (state.selected === p.id ? 'נבחר ✓' : 'בחר מסלול')}
+        <span class="arrow">→</span>
+      </button>
+    </article>
+  `).join('');
+
+  // bind cta
+  grid.querySelectorAll('[data-plan-cta]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-plan-cta');
+      selectPlan(id);
+      document.getElementById('checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+function currentPlan() {
+  return PLANS[state.billing].find(p => p.id === state.selected) || PLANS[state.billing][0];
+}
+
+function selectPlan(id) {
+  const plans = PLANS[state.billing];
+  if (plans.find(p => p.id === id)) state.selected = id;
+  renderPricing();
+  renderSummary();
+}
+
+// ==================== SUMMARY ====================
+function renderSummary() {
+  const p = currentPlan();
+  document.getElementById('sum-name').textContent = p.name;
+  document.getElementById('sum-desc').textContent = p.desc.length > 50 ? p.desc.slice(0, 48) + '…' : p.desc;
+  document.getElementById('sum-unit').textContent = p.priceLabel;
+
+  const subtotal = p.priceValue || 0;
+  document.getElementById('sum-qty').textContent = state.qty + (state.qty === 1 ? ' איש — מחיר קבוע לשולחן' : ' אנשים — מחיר קבוע לשולחן');
+  document.getElementById('sum-subtotal').textContent = '₪' + subtotal.toLocaleString();
+
+  const discount = Math.round(subtotal * state.discount);
+  const total = subtotal - discount;
+
+  const discRow = document.getElementById('sum-discount-row');
+  if (state.discount > 0) {
+    discRow.style.display = 'flex';
+    document.getElementById('sum-discount').textContent = '-₪' + discount.toLocaleString();
+  } else {
+    discRow.style.display = 'none';
+  }
+
+  document.getElementById('sum-total').textContent = '₪' + total.toLocaleString();
+  document.getElementById('cardAmt').textContent = '₪' + total.toLocaleString();
+}
+
+// ==================== BILLING TOGGLE ====================
+document.querySelectorAll('[data-billing]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-billing]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    state.billing = btn.getAttribute('data-billing');
+    // pick featured by default when switching
+    const plans = PLANS[state.billing];
+    state.selected = (plans.find(p => p.featured) || plans[0]).id;
+    renderPricing();
+    renderSummary();
+  });
+});
+
+// ==================== QTY ====================
+const qtyInput = document.getElementById('f-qty');
+document.getElementById('qty-minus').addEventListener('click', () => {
+  state.qty = Math.max(1, state.qty - 1);
+  qtyInput.value = state.qty;
+  renderSummary();
+});
+document.getElementById('qty-plus').addEventListener('click', () => {
+  state.qty = Math.min(12, state.qty + 1);
+  qtyInput.value = state.qty;
+  renderSummary();
+});
+qtyInput.addEventListener('input', () => {
+  const v = parseInt(qtyInput.value) || 1;
+  state.qty = Math.max(1, Math.min(12, v));
+  renderSummary();
+});
+
+// ==================== COUPON ====================
+const COUPONS = {
+  'FIRST10': { discount: 0.10, msg: 'הנחת חבר חדש — 10% ✓' },
+  'EMILY20': { discount: 0.20, msg: 'אמילי אישרה — 20% הנחה ✓' },
+  'BRUNCH': { discount: 0.15, msg: 'ברוכים הבאים לבראנץ׳ — 15% ✓' }
+};
+document.getElementById('couponBtn').addEventListener('click', () => {
+  const code = document.getElementById('coupon').value.trim().toUpperCase();
+  const msg = document.getElementById('couponMsg');
+  if (COUPONS[code]) {
+    state.discount = COUPONS[code].discount;
+    state.coupon = code;
+    msg.textContent = COUPONS[code].msg;
+    msg.style.color = '';
+  } else if (code) {
+    state.discount = 0; state.coupon = null;
+    msg.textContent = 'קוד לא תקף.';
+    msg.style.color = 'var(--accent)';
+  } else {
+    state.discount = 0; state.coupon = null;
+    msg.textContent = '';
+  }
+  renderSummary();
+});
+
+// ==================== PAY METHOD ====================
+document.querySelectorAll('[data-pay]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-pay]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    state.payMethod = btn.getAttribute('data-pay');
+    document.getElementById('pay-paypal').classList.toggle('hidden', state.payMethod !== 'paypal');
+    document.getElementById('pay-card').classList.toggle('hidden', state.payMethod !== 'card');
+  });
+});
+
+// ==================== "PAY" FLOW (MOCK) ====================
+function showSuccess() {
+  const code = 'SOTW-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  document.getElementById('orderCode').textContent = code;
+  document.getElementById('successModal').classList.add('open');
+}
+document.getElementById('paypalBtn').addEventListener('click', showSuccess);
+document.getElementById('cardBtn').addEventListener('click', showSuccess);
+document.getElementById('modalClose').addEventListener('click', () => {
+  document.getElementById('successModal').classList.remove('open');
+});
+
+// ==================== TWEAKS ====================
+function applyTweaks(t) {
+  document.body.setAttribute('data-variant', t.variant);
+  document.querySelectorAll('.tweaks-options').forEach(group => {
+    const key = group.getAttribute('data-tweak');
+    group.querySelectorAll('button').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-value') === t[key]));
+    });
+  });
+}
+const panel = document.getElementById('tweaksPanel');
+window.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.type === '__activate_edit_mode') panel.classList.add('open');
+  if (d.type === '__deactivate_edit_mode') panel.classList.remove('open');
+});
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+document.getElementById('tweaksClose').addEventListener('click', () => panel.classList.remove('open'));
+document.querySelectorAll('.tweaks-options').forEach(group => {
+  const key = group.getAttribute('data-tweak');
+  group.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-value]');
+    if (!btn) return;
+    TWEAKS[key] = btn.getAttribute('data-value');
+    applyTweaks(TWEAKS);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [key]: TWEAKS[key] } }, '*');
+  });
+});
+
+// ==================== BOOT ====================
+applyTweaks(TWEAKS);
+renderPricing();
+renderSummary();
+</script>
+
+</body>
+</html>
